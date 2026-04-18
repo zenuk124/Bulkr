@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0d0f">
+<title>Bulkr · PRSA Boston Muscle Plan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💪%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0f; --surface:#141417; --surface2:#1c1c21; --surface3:#242429;
+  --accent:#c8f545; --accent2:#45c8f5; --accent3:#f5a623; --accent4:#f56e45;
+  --text:#f0f0ec; --muted:#7a7a85; --border:rgba(255,255,255,0.07);
+  --success:#4ade80; --danger:#f87171; --warning:#fbbf24;
+  --radius:16px; --radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:10px 12px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+::placeholder{color:var(--muted)}
+
+/* HERO */
+.hero{position:relative;padding:60px 40px 40px;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero::before{content:'';position:absolute;top:-120px;left:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,245,69,.12) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(69,200,245,.08) 0%,transparent 70%);pointer-events:none}
+.hero-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hero-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,88px);line-height:.9;letter-spacing:.02em;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:14px;color:var(--muted);max-width:640px;margin-bottom:20px}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-weather{display:inline-flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.hero-weather strong{color:var(--accent);font-family:'DM Mono',monospace}
+
+/* DAILY DASHBOARD */
+.dashboard{margin:24px 40px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.db-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;position:relative;overflow:hidden}
+.db-card .dc-lbl{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.db-card .dc-val{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;color:var(--accent)}
+.db-card .dc-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.db-card.warning .dc-val{color:var(--warning)}
+.db-card.danger .dc-val{color:var(--danger)}
+.db-card.success .dc-val{color:var(--success)}
+.db-progress{height:4px;background:var(--surface3);border-radius:2px;margin-top:8px;overflow:hidden}
+.db-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+.db-card.warning .db-progress-fill{background:var(--warning)}
+.db-card.danger .db-progress-fill{background:var(--danger)}
+.db-card.success .db-progress-fill{background:var(--success)}
+.db-card-tap{cursor:pointer;transition:border-color .15s}
+.db-card-tap:hover{border-color:rgba(200,245,69,.3)}
+
+/* NUDGE */
+.nudge-banner{margin:16px 40px 0;padding:14px 18px;background:linear-gradient(135deg,rgba(245,110,69,.12),rgba(245,166,35,.08));border:1px solid rgba(245,166,35,.3);border-radius:var(--radius-sm);display:none;align-items:center;gap:12px;font-size:13px;color:var(--text)}
+.nudge-banner.visible{display:flex}
+.nudge-banner strong{color:var(--accent3)}
+
+/* TABS */
+.tabs-bar{display:flex;gap:0;padding:0 40px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:50;overflow-x:auto;scrollbar-width:none}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{padding:16px 18px;font-size:12px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-section{display:none;animation:fadeIn .3s}
+.tab-section.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* MAIN */
+main{padding:32px 40px;max-width:1100px;margin:0 auto}
+
+/* GYM BANNER */
+.gym-banner{background:linear-gradient(135deg,rgba(200,245,69,.06),rgba(69,200,245,.06));border:1px solid rgba(200,245,69,.2);border-radius:var(--radius);padding:24px 28px;margin-bottom:28px}
+.gym-banner h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.05em;color:var(--accent);margin-bottom:8px}
+.gym-banner p{font-size:13px;color:var(--muted);max-width:720px;margin-bottom:14px}
+.gym-facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.gf-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.gf-item strong{color:var(--text);font-weight:500}
+
+/* WEEK STRIP */
+.week-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:32px}
+.ws-day{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.ws-day:hover{border-color:rgba(200,245,69,.4);background:var(--surface2)}
+.ws-day.active{border-color:var(--accent);background:rgba(200,245,69,.08)}
+.ws-day.completed::after{content:'✓';position:absolute;top:6px;right:8px;color:var(--accent);font-size:12px;font-weight:700}
+.ws-day .wd-name{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.ws-day .wd-focus{font-size:11px;font-weight:500;margin-top:4px;line-height:1.3}
+
+/* DAY HEADING */
+.day-section{display:none}
+.day-section.visible{display:block;animation:fadeIn .3s}
+.day-heading{display:flex;align-items:flex-end;gap:20px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.dh-number{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--surface3)}
+.dh-info{flex:1;min-width:0}
+.dh-day{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.dh-focus{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1}
+.dh-focus span{color:var(--accent)}
+.dh-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dh-duration{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2);background:rgba(69,200,245,.08);border:1px solid rgba(69,200,245,.2);border-radius:100px;padding:6px 12px;white-space:nowrap}
+.warmup-bar{background:var(--surface);border-left:3px solid var(--accent2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--muted)}
+.warmup-bar strong{color:var(--text);font-weight:500}
+
+/* EXERCISE CARDS */
+.exercises-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:130px 1fr;cursor:pointer;transition:all .2s;text-align:left;width:100%;position:relative}
+.ex-card:hover{border-color:rgba(200,245,69,.35);transform:translateY(-1px)}
+.ex-card.logged{border-color:rgba(74,222,128,.4)}
+.ex-card.logged::before{content:'✓ Logged';position:absolute;top:8px;right:8px;background:var(--success);color:#000;font-size:10px;font-family:'DM Mono',monospace;padding:3px 8px;border-radius:100px;font-weight:500;z-index:1}
+.ex-img{width:130px;height:100%;min-height:120px;object-fit:cover;background:var(--surface2)}
+.ex-content{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ex-name{font-size:14px;font-weight:600;line-height:1.3}
+.ex-badge{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 10px;text-align:right;flex-shrink:0}
+.ex-sets{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--accent);white-space:nowrap}
+.ex-rest{font-size:10px;color:var(--muted);margin-top:1px}
+.ex-tip{font-size:11px;color:var(--muted);line-height:1.5}
+.ex-muscles{display:flex;gap:5px;flex-wrap:wrap}
+.muscle-tag{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent2);background:rgba(69,200,245,.08);border:1px solid rgba(69,200,245,.15);border-radius:4px;padding:2px 6px}
+.click-hint{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent);opacity:.7}
+
+/* SWIMMING */
+.swim-bonus{background:linear-gradient(135deg,rgba(69,200,245,.08),rgba(69,200,245,.03));border:1px solid rgba(69,200,245,.25);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.swim-header{background:rgba(69,200,245,.1);padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(69,200,245,.15);flex-wrap:wrap}
+.swim-icon{font-size:20px}
+.swim-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;color:var(--accent2)}
+.swim-subtitle{font-size:11px;color:var(--muted);margin-left:auto;font-family:'DM Mono',monospace}
+.swim-body{padding:16px 20px}
+.swim-laps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.swim-lap{background:rgba(255,255,255,.03);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)}
+.swim-lap .sl-num{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--accent2);line-height:1}
+.swim-lap .sl-label{font-size:11px;color:var(--muted);margin-top:2px}
+.swim-tip{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* REST */
+.rest-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;text-align:center}
+.rest-big{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--surface3);line-height:1;margin-bottom:12px}
+.rest-body{font-size:13px;color:var(--muted);max-width:440px;margin:0 auto;line-height:1.7}
+
+/* COACH TIP */
+.coach-tip{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent3);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;margin-bottom:16px}
+.ct-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.ct-text{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);max-width:760px;width:100%;animation:modalIn .25s;position:relative;margin:auto}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);z-index:3;backdrop-filter:blur(4px)}
+.modal-close:hover{background:var(--accent4);color:#000}
+.modal-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;position:relative}
+.modal-video iframe{width:100%;height:100%;border:0}
+.modal-video img{width:100%;height:100%;object-fit:cover}
+.video-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.7);padding:20px;text-align:center;gap:12px}
+.video-fallback.hidden{display:none}
+.video-fallback p{color:var(--text);font-size:13px}
+.video-sources{display:flex;gap:6px;padding:8px 16px;background:rgba(0,0,0,.6);border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+.video-sources-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.vs-btn{background:var(--surface2);border:1px solid var(--border);border-radius:100px;padding:4px 10px;font-size:11px;color:var(--muted);transition:all .15s;font-family:'DM Mono',monospace}
+.vs-btn:hover,.vs-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.vs-btn.external{background:transparent;border-color:var(--accent2);color:var(--accent2)}
+.vs-btn.external:hover{background:var(--accent2);color:#000}
+.modal-body{padding:24px 28px}
+.modal-body h2{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.02em;margin-bottom:6px}
+.modal-body .mb-sub{font-size:12px;color:var(--accent2);font-family:'DM Mono',monospace;margin-bottom:18px}
+.modal-body h4{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+.modal-body p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.modal-steps{list-style:none;counter-reset:step}
+.modal-steps li{position:relative;padding:10px 0 10px 38px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);counter-increment:step;line-height:1.6}
+.modal-steps li:last-child{border-bottom:none}
+.modal-steps li::before{content:counter(step);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(200,245,69,.1);color:var(--accent);font-family:'DM Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.muscle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:6px}
+.muscle-grid-item{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.mgi-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.mgi-value{font-size:13px;font-weight:500}
+.mistakes-list{list-style:none}
+.mistakes-list li{padding:7px 0 7px 22px;position:relative;font-size:12px;color:var(--muted);line-height:1.5}
+.mistakes-list li::before{content:'✕';position:absolute;left:0;top:7px;color:var(--accent4);font-weight:700;font-size:13px}
+
+/* LOG SET FORM */
+.log-form{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-top:12px}
+.log-form-title{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.set-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.set-row{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center}
+.set-row .set-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);width:28px}
+.set-row input{padding:8px 10px;font-size:13px}
+.set-row .del-set{color:var(--danger);font-size:16px;padding:4px}
+.set-row.completed input{border-color:rgba(74,222,128,.3);color:var(--success)}
+.log-form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;transition:all .15s;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{opacity:.85}
+.btn-secondary{background:var(--surface3);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--muted)}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid rgba(248,113,113,.3)}
+.btn-danger:hover{background:rgba(248,113,113,.1)}
+.prev-best{background:rgba(200,245,69,.06);border:1px solid rgba(200,245,69,.2);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.prev-best strong{color:var(--accent);font-family:'DM Mono',monospace}
+.pr-badge{display:inline-block;background:var(--accent);color:#000;font-size:10px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:100px;font-weight:600;margin-left:6px;animation:pulse 1s ease}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+/* REST TIMER */
+.rest-timer-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-top:10px;text-align:center;display:none}
+.rest-timer-wrap.active{display:block;border-color:var(--accent3);background:rgba(245,166,35,.06)}
+.rt-display{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--accent3);line-height:1}
+.rt-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.rt-actions{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+
+/* MEAL PLAN */
+.meal-top{margin-bottom:24px}
+.meal-top h2{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.02em;margin-bottom:10px}
+.meal-top h2 span{color:var(--accent)}
+.meal-top p{font-size:13px;color:var(--muted);max-width:620px;margin-bottom:18px}
+.cal-targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px}
+.cal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
+.cal-card .cc-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.cal-card .cc-value{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--accent);line-height:1;margin-top:4px}
+.cal-card .cc-unit{font-size:11px;color:var(--muted);margin-left:3px}
+
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);align-items:center}
+.filter-label{font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.filter-btn{padding:7px 14px;border-radius:100px;background:var(--surface2);border:1px solid var(--border);font-size:11px;color:var(--muted);transition:all .15s}
+.filter-btn:hover{color:var(--text);border-color:var(--muted)}
+.filter-btn.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:500}
+.randomize-btn{margin-left:auto;padding:7px 14px;border-radius:100px;background:transparent;border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .15s}
+.randomize-btn:hover{background:var(--accent);color:#000}
+
+.recipes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:24px}
+.recipe-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:all .2s;cursor:pointer;text-align:left;position:relative}
+.recipe-card:hover{border-color:rgba(200,245,69,.35);transform:translateY(-2px)}
+.recipe-img-wrap{width:100%;aspect-ratio:4/3;background:var(--surface2);position:relative;overflow:hidden}
+.recipe-img{width:100%;height:100%;object-fit:cover}
+.recipe-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;background:linear-gradient(135deg,var(--surface2),var(--surface3))}
+.recipe-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.recipe-type-tag{font-size:10px;font-family:'DM Mono',monospace;color:var(--accent3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.recipe-title{font-size:15px;font-weight:600;margin-bottom:6px;line-height:1.3}
+.recipe-desc{font-size:12px;color:var(--muted);line-height:1.5;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.recipe-stats{display:flex;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;flex-wrap:wrap}
+.recipe-stats span strong{color:var(--accent);font-weight:500}
+
+.recipe-modal-body{padding:24px 28px}
+.recipe-modal-body h2{font-family:'Bebas Neue',sans-serif;font-size:32px;margin-bottom:10px}
+.recipe-stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin:14px 0 20px;padding:12px;background:var(--surface2);border-radius:var(--radius-sm)}
+.rs-item{text-align:center}
+.rs-item .rs-num{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);line-height:1}
+.rs-item .rs-label{font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;text-transform:uppercase;margin-top:2px}
+.ingredient-list{list-style:none}
+.ingredient-list li{padding:8px 0 8px 30px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);position:relative;line-height:1.5;cursor:pointer;transition:color .15s}
+.ingredient-list li:hover{color:var(--text)}
+.ingredient-list li:last-child{border-bottom:none}
+.ingredient-list li::before{content:'+';position:absolute;left:0;top:50%;transform:translateY(-50%);width:18px;height:18px;border:1px solid var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:14px;font-weight:500}
+.ingredient-list li.added{color:var(--text)}
+.ingredient-list li.added::before{content:'✓';background:var(--accent);color:#000}
+.instruction-list{list-style:none;counter-reset:inst}
+.instruction-list li{counter-increment:inst;padding:10px 0 10px 38px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);position:relative;line-height:1.6}
+.instruction-list li:last-child{border-bottom:none}
+.instruction-list li::before{content:counter(inst);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(200,245,69,.1);color:var(--accent);font-family:'DM Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.recipe-action-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.add-all-btn{padding:10px 18px;border-radius:var(--radius-sm);background:var(--accent);color:#000;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.add-all-btn:hover{opacity:.85}
+.log-meal-btn{padding:10px 18px;border-radius:var(--radius-sm);background:transparent;color:var(--accent2);border:1px solid var(--accent2);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.log-meal-btn:hover{background:var(--accent2);color:#000}
+
+/* DAILY PLANS */
+.daily-plans{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.daily-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
+.daily-card-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.dc-day{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:.05em}
+.dc-focus{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.dc-cals{margin-left:auto;font-size:11px;color:var(--accent3);font-family:'DM Mono',monospace}
+.dc-meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.dc-meal{padding:10px 12px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.dc-meal-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.dc-meal-name{font-size:12px;font-weight:500;margin-top:3px}
+
+/* SHOPPING LIST */
+.shop-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:20px}
+.shop-summary .shop-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;cursor:pointer;transition:all .2s}
+.shop-summary .shop-card:hover{border-color:rgba(200,245,69,.3)}
+.shop-summary .shop-card.best{border-color:var(--accent);background:rgba(200,245,69,.06)}
+.shop-store{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;justify-content:space-between}
+.shop-store .best-tag{color:var(--accent);font-weight:600}
+.shop-total{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--text);margin-top:4px;line-height:1}
+.shop-card.best .shop-total{color:var(--accent)}
+.shop-diff{font-size:10px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace}
+.shop-diff.savings{color:var(--success)}
+
+.shopping-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.shop-list-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shop-list-header h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;color:var(--accent)}
+.shop-list-header .shop-count{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-left:auto}
+.shop-item{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border);align-items:center;transition:background .15s}
+.shop-item:last-child{border-bottom:none}
+.shop-item.checked{opacity:.5}
+.shop-item.checked .shop-item-name{text-decoration:line-through}
+.shop-check{width:22px;height:22px;border:1.5px solid var(--muted);border-radius:5px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.shop-check:hover{border-color:var(--accent)}
+.shop-check.active{background:var(--accent);border-color:var(--accent);color:#000;font-size:13px;font-weight:700}
+.shop-item-name{font-size:13px;font-weight:500}
+.shop-item-qty{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;text-align:right}
+.shop-item-price{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);min-width:48px;text-align:right;font-weight:500}
+.shop-remove{color:var(--danger);font-size:14px;padding:2px 6px;cursor:pointer}
+.shop-empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
+.shop-actions{padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--surface2)}
+
+/* STORE COMPARISON */
+.store-compare{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.store-compare h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;color:var(--accent);margin-bottom:4px}
+.store-compare-note{font-size:11px;color:var(--muted);margin-bottom:14px}
+.store-bars{display:flex;flex-direction:column;gap:8px}
+.store-bar{display:grid;grid-template-columns:80px 1fr 70px;gap:10px;align-items:center}
+.store-bar-label{font-size:12px;font-weight:500;font-family:'DM Mono',monospace}
+.store-bar-track{background:var(--surface3);border-radius:100px;height:10px;overflow:hidden;position:relative}
+.store-bar-fill{height:100%;border-radius:100px;transition:width .5s ease}
+.store-bar-fill.tesco{background:#e41224}
+.store-bar-fill.asda{background:#7db928}
+.store-bar-fill.aldi{background:#07a0d7}
+.store-bar-fill.lidl{background:#ffbb00}
+.store-bar-fill.avg{background:var(--muted)}
+.store-bar-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);text-align:right;font-weight:500}
+
+/* RECOVERY */
+.recovery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:24px}
+.recovery-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.recovery-card .rc-icon{font-size:28px;margin-bottom:10px}
+.recovery-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:8px}
+.recovery-card p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.recovery-card .rc-tag{font-size:10px;font-family:'DM Mono',monospace;padding:5px 10px;border-radius:4px;display:inline-block}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .2s}
+.tool-card:hover{border-color:rgba(200,245,69,.35);transform:translateY(-2px)}
+.tool-card .tc-icon{font-size:24px;margin-bottom:10px}
+.tool-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:6px}
+.tool-card p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* PROGRESS */
+.progress-header{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.progress-header h2{font-family:'Bebas Neue',sans-serif;font-size:36px}
+.progress-header h2 span{color:var(--accent)}
+
+.metric-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px}
+.metric-card .mc-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.metric-card .mc-value{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);line-height:1;margin:4px 0}
+.metric-card .mc-change{font-size:11px;font-family:'DM Mono',monospace}
+.mc-change.up{color:var(--success)}
+.mc-change.down{color:var(--danger)}
+
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px;overflow:hidden}
+.chart-wrap h3{font-family:'Bebas Neue',sans-serif;font-size:20px;margin-bottom:12px;letter-spacing:.03em}
+.chart-svg{width:100%;height:220px;display:block}
+.chart-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px}
+
+.weight-log-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:20px}
+.weight-log-form h3{font-family:'Bebas Neue',sans-serif;font-size:20px;margin-bottom:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:10px}
+
+/* PR TABLE */
+.pr-table{width:100%;border-collapse:collapse;font-size:13px}
+.pr-table th{text-align:left;padding:10px 12px;font-size:10px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-bottom:1px solid var(--border)}
+.pr-table td{padding:12px;border-bottom:1px solid var(--border)}
+.pr-table tr:last-child td{border-bottom:none}
+.pr-weight{font-family:'DM Mono',monospace;color:var(--accent);font-weight:500}
+
+/* STREAK */
+.streak-card{background:linear-gradient(135deg,rgba(245,166,35,.12),rgba(245,110,69,.08));border:1px solid rgba(245,166,35,.3);border-radius:var(--radius);padding:20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.streak-flame{font-size:42px}
+.streak-info h3{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent3);line-height:1}
+.streak-info p{font-size:12px;color:var(--muted)}
+
+/* HEATMAP */
+.heatmap{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin-top:14px}
+.heatmap-cell{aspect-ratio:1;border-radius:2px;background:var(--surface3);cursor:pointer;transition:transform .1s}
+.heatmap-cell:hover{transform:scale(1.3)}
+.heatmap-cell.level-1{background:rgba(200,245,69,.25)}
+.heatmap-cell.level-2{background:rgba(200,245,69,.55)}
+.heatmap-cell.level-3{background:var(--accent)}
+.heatmap-legend{display:flex;align-items:center;gap:6px;font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);margin-top:10px;justify-content:flex-end}
+.heatmap-legend-cell{width:12px;height:12px;border-radius:2px}
+
+/* CALCULATORS */
+.calc-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.calc-section h3{font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:4px}
+.calc-section .cs-desc{font-size:12px;color:var(--muted);margin-bottom:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.calc-field label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;display:block}
+.calc-result{background:var(--surface2);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:16px;display:none}
+.calc-result.visible{display:block}
+.calc-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.calc-result-item{text-align:center}
+.calc-result-item .cri-label{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.calc-result-item .cri-value{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--accent);line-height:1;margin-top:4px}
+
+/* JOURNAL */
+.journal-list{display:flex;flex-direction:column;gap:10px}
+.journal-entry{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px}
+.journal-date{font-size:11px;font-family:'DM Mono',monospace;color:var(--accent);margin-bottom:6px}
+.journal-text{font-size:13px;color:var(--muted);line-height:1.6;white-space:pre-wrap}
+.journal-mood{font-size:18px;margin-left:8px}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 18px;font-size:13px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,.4);animation:toastIn .3s;max-width:400px;pointer-events:auto}
+.toast.success{border-color:var(--success);background:rgba(74,222,128,.1)}
+.toast.warning{border-color:var(--warning);background:rgba(251,191,36,.1)}
+.toast.error{border-color:var(--danger);background:rgba(248,113,113,.1)}
+.toast.pr{border-color:var(--accent);background:rgba(200,245,69,.12)}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(20px)}}
+
+/* TIMER OVERLAY */
+.timer-overlay{position:fixed;bottom:20px;right:20px;background:var(--surface);border:1px solid var(--accent3);border-radius:var(--radius);padding:14px 18px;z-index:80;display:none;align-items:center;gap:12px;min-width:200px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.timer-overlay.active{display:flex}
+.timer-overlay .to-time{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--accent3);line-height:1}
+.timer-overlay .to-label{font-size:9px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.timer-close{margin-left:auto;color:var(--muted);font-size:16px;padding:4px}
+
+/* SETTINGS */
+.settings-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.settings-row:last-child{border-bottom:none}
+.settings-row .sr-label{font-size:13px;font-weight:500}
+.settings-row .sr-desc{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* FOOTER */
+footer{margin:40px 40px 40px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer p{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.footer-accent{color:var(--accent)}
+
+/* MOBILE */
+@media(max-width:700px){
+  .hero{padding:32px 18px 24px}
+  .hero h1{font-size:48px}
+  main{padding:20px 18px}
+  .dashboard{margin:16px 18px 0;grid-template-columns:repeat(2,1fr)}
+  .nudge-banner{margin:12px 18px 0}
+  .tabs-bar{padding:0 12px}
+  .tab-btn{padding:14px 12px;font-size:11px}
+  .gym-banner{padding:16px}
+  .ex-card{grid-template-columns:90px 1fr}
+  .ex-img{width:90px;min-height:110px}
+  .dh-number{font-size:42px}
+  .dh-focus{font-size:24px}
+  .week-strip{gap:5px}
+  .ws-day{padding:10px 4px}
+  .ws-day .wd-focus{font-size:10px}
+  footer{margin:30px 18px 24px}
+  .modal-body,.recipe-modal-body{padding:18px}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .randomize-btn{margin-left:0;justify-content:center}
+  .set-row{grid-template-columns:auto 1fr 1fr auto}
+  .timer-overlay{bottom:12px;right:12px;left:12px}
+}
+</style>
+</head>
+<body>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Bulkr · PRSA Boston · Beginner Plan</div>
+  <h1>MUSCLE<br><span>BUILD</span><br>TRACKER</h1>
+  <p class="hero-sub">A complete training, nutrition and progress tracker built for <strong>Princess Royal Sports Arena</strong> in Boston. Log workouts, track macros, shop smart, hit PRs.</p>
+  <div id="hero-weather" class="hero-weather" style="display:none"></div>
+</div>
+
+<!-- NUDGE BANNER -->
+<div class="nudge-banner" id="nudge-banner"></div>
+
+<!-- DAILY DASHBOARD -->
+<div class="dashboard" id="dashboard"></div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" data-tab="workout">🏋️ Workouts</button>
+  <button class="tab-btn" data-tab="meals">🥩 Meals</button>
+  <button class="tab-btn" data-tab="shopping">🛒 Shopping</button>
+  <button class="tab-btn" data-tab="progress">📈 Progress</button>
+  <button class="tab-btn" data-tab="tools">🧮 Tools</button>
+  <button class="tab-btn" data-tab="recovery">🧖 Recovery</button>
+  <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+</div>
+<!-- WORKOUT TAB -->
+<div id="tab-workout" class="tab-section visible">
+  <main>
+    <div class="gym-banner">
+      <h3>🏋️ PRSA Boston</h3>
+      <p>Your gym has an 80-station setup with free weights, machines, a Smith machine, functional rig with TRX, plus a 15m pool, jacuzzi, sauna and steam room for recovery.</p>
+      <div class="gym-facilities">
+        <div class="gf-item">🏋️ <strong>Free weights</strong></div>
+        <div class="gf-item">⚙️ <strong>Machines</strong></div>
+        <div class="gf-item">🔩 <strong>Smith machine</strong></div>
+        <div class="gf-item">🧗 <strong>Rig + TRX</strong></div>
+        <div class="gf-item">🏊 <strong>15m Pool</strong></div>
+        <div class="gf-item">🧖 <strong>Jacuzzi · Sauna · Steam</strong></div>
+      </div>
+    </div>
+
+    <div class="week-strip" id="week-strip"></div>
+    <div id="days-container"></div>
+  </main>
+</div>
+
+<!-- MEALS TAB -->
+<div id="tab-meals" class="tab-section">
+  <main>
+    <div class="meal-top">
+      <h2>MEAL <span>PLAN</span></h2>
+      <p>You need a <strong style="color:var(--text)">calorie surplus</strong> to gain muscle. Targets below are starting points — adjust via Settings. All recipes are <strong style="color:var(--accent)">fish-free and fruit-free</strong> (except smoothies, where fruit is fine).</p>
+      <div class="cal-targets" id="cal-targets-display">
+        <div class="cal-card"><div class="cc-label">Daily kcal</div><div class="cc-value" id="target-kcal">2800</div></div>
+        <div class="cal-card"><div class="cc-label">Protein</div><div class="cc-value" id="target-p">160<span class="cc-unit">g</span></div></div>
+        <div class="cal-card"><div class="cc-label">Carbs</div><div class="cc-value" id="target-c">350<span class="cc-unit">g</span></div></div>
+        <div class="cal-card"><div class="cc-label">Fats</div><div class="cc-value" id="target-f">90<span class="cc-unit">g</span></div></div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="breakfast">🌅 Breakfast</button>
+      <button class="filter-btn" data-filter="lunch">🥙 Lunch</button>
+      <button class="filter-btn" data-filter="dinner">🍽 Dinner</button>
+      <button class="filter-btn" data-filter="snack">🥜 Snack</button>
+      <button class="filter-btn" data-filter="smoothie">🥤 Smoothie</button>
+      <button class="randomize-btn" id="randomize-btn">🎲 Show different meals</button>
+    </div>
+
+    <div class="recipes-grid" id="recipes-grid"></div>
+
+    <div style="margin:30px 0 16px"><h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.03em;margin-bottom:6px">SUGGESTED <span style="color:var(--accent)">WEEK</span></h3>
+    <p style="font-size:12px;color:var(--muted)">Mix and match any recipes from above. Snacks between meals are essential for hitting your calorie target.</p></div>
+
+    <div class="daily-plans" id="daily-plans"></div>
+
+    <div class="coach-tip">
+      <div class="ct-label">🧠 Nutrition Keys for Skinny Gainers</div>
+      <div class="ct-text"><strong style="color:var(--text)">Eat often</strong> — 4–5 meals beats 3 huge ones. <strong style="color:var(--text)">Liquid calories</strong> — smoothies and milk pack in calories easily. <strong style="color:var(--text)">Never skip breakfast</strong>. <strong style="color:var(--text)">Protein at every meal</strong> (30–40g). <strong style="color:var(--text)">Weigh yourself weekly</strong> — aim for 0.25–0.5 kg gain per week.</div>
+    </div>
+  </main>
+</div>
+
+<!-- SHOPPING TAB -->
+<div id="tab-shopping" class="tab-section">
+  <main>
+    <div class="progress-header">
+      <h2>SHOPPING <span>LIST</span></h2>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;max-width:620px">Add ingredients from any recipe by tapping them. Compare prices across <strong style="color:var(--text)">Tesco, Asda, Aldi and Lidl</strong> (all within reach of Boston) to find the cheapest shop for your haul.</p>
+
+    <div class="shop-summary" id="shop-summary"></div>
+
+    <div class="shopping-list" id="shopping-list-wrap">
+      <div class="shop-list-header">
+        <h3>🛒 Your List</h3>
+        <span class="shop-count" id="shop-count">0 items</span>
+      </div>
+      <div id="shopping-items"></div>
+      <div class="shop-actions" id="shop-actions" style="display:none">
+        <button class="btn btn-secondary" onclick="clearCheckedShop()">Clear ticked</button>
+        <button class="btn btn-secondary" onclick="shareShop()">📤 Share list</button>
+        <button class="btn btn-danger" onclick="clearAllShop()">Clear all</button>
+      </div>
+    </div>
+
+    <div class="store-compare" id="store-compare" style="display:none">
+      <h3>💷 Store comparison</h3>
+      <p class="store-compare-note">Total cost across each supermarket for your current list. Green = cheapest.</p>
+      <div class="store-bars" id="store-bars"></div>
+    </div>
+  </main>
+</div>
+
+<!-- PROGRESS TAB -->
+<div id="tab-progress" class="tab-section">
+  <main>
+    <div class="progress-header">
+      <h2>YOUR <span>PROGRESS</span></h2>
+    </div>
+
+    <div class="streak-card">
+      <div class="streak-flame">🔥</div>
+      <div class="streak-info">
+        <h3 id="streak-count">0</h3>
+        <p>Day training streak · Keep it going!</p>
+      </div>
+    </div>
+
+    <div class="metric-cards" id="metric-cards"></div>
+
+    <div class="weight-log-form">
+      <h3>⚖️ Log your weight</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Weigh in once a week, same time, same conditions. Track the 7-day average, not daily spikes.</p>
+      <div class="form-row">
+        <input type="number" id="weight-input" placeholder="Weight (kg)" step="0.1">
+        <input type="date" id="weight-date">
+        <button class="btn btn-primary" onclick="logWeight()">Log</button>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <h3>📈 Bodyweight trend</h3>
+      <div id="weight-chart"></div>
+    </div>
+
+    <div class="chart-wrap">
+      <h3>🏆 Personal records</h3>
+      <div id="pr-content"></div>
+    </div>
+
+    <div class="chart-wrap">
+      <h3>📅 Training activity</h3>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Last 13 weeks of sessions at PRSA.</p>
+      <div id="heatmap"></div>
+      <div class="heatmap-legend">
+        <span>Less</span>
+        <div class="heatmap-legend-cell"></div>
+        <div class="heatmap-legend-cell level-1"></div>
+        <div class="heatmap-legend-cell level-2"></div>
+        <div class="heatmap-legend-cell level-3"></div>
+        <span>More</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TOOLS TAB -->
+<div id="tab-tools" class="tab-section">
+  <main>
+    <div class="progress-header">
+      <h2>CALCULATORS & <span>TOOLS</span></h2>
+    </div>
+
+    <div class="calc-section">
+      <h3>🎯 TDEE & Macros Calculator</h3>
+      <p class="cs-desc">Mifflin-St Jeor formula + bulk surplus of 350 kcal. Use this to get your personal targets.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Sex</label><select id="tdee-sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div class="calc-field"><label>Age</label><input type="number" id="tdee-age" placeholder="25" value="25"></div>
+        <div class="calc-field"><label>Weight (kg)</label><input type="number" id="tdee-weight" placeholder="65" step="0.1" value="65"></div>
+        <div class="calc-field"><label>Height (cm)</label><input type="number" id="tdee-height" placeholder="175" value="175"></div>
+        <div class="calc-field"><label>Activity</label>
+          <select id="tdee-activity">
+            <option value="1.2">Sedentary (desk job)</option>
+            <option value="1.375">Light (1–3 sessions/wk)</option>
+            <option value="1.55" selected>Moderate (3–5 sessions/wk)</option>
+            <option value="1.725">Active (6–7 sessions/wk)</option>
+            <option value="1.9">Very active (2x/day)</option>
+          </select>
+        </div>
+        <div class="calc-field"><label>Goal</label>
+          <select id="tdee-goal">
+            <option value="350" selected>Lean bulk (+350)</option>
+            <option value="500">Fast bulk (+500)</option>
+            <option value="0">Maintain</option>
+            <option value="-400">Cut (-400)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="calcTDEE()">Calculate</button>
+      <button class="btn btn-secondary" onclick="saveTDEEAsTargets()" id="save-tdee" style="display:none">✓ Save as my targets</button>
+      <div class="calc-result" id="tdee-result">
+        <div class="calc-result-grid">
+          <div class="calc-result-item"><div class="cri-label">BMR</div><div class="cri-value" id="r-bmr">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">TDEE</div><div class="cri-value" id="r-tdee">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">Target</div><div class="cri-value" id="r-target">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">Protein</div><div class="cri-value" id="r-prot">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">Carbs</div><div class="cri-value" id="r-carb">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">Fat</div><div class="cri-value" id="r-fat">-</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-section">
+      <h3>💪 1RM Calculator</h3>
+      <p class="cs-desc">Estimate your one-rep max using the Brzycki formula. Useful for planning percentage-based training.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Weight lifted (kg)</label><input type="number" id="rm-weight" placeholder="60" step="0.5"></div>
+        <div class="calc-field"><label>Reps</label><input type="number" id="rm-reps" placeholder="8" min="1" max="12"></div>
+      </div>
+      <button class="btn btn-primary" onclick="calc1RM()">Calculate</button>
+      <div class="calc-result" id="rm-result">
+        <div class="calc-result-grid">
+          <div class="calc-result-item"><div class="cri-label">1RM</div><div class="cri-value" id="r-1rm">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">95%</div><div class="cri-value" id="r-95">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">85%</div><div class="cri-value" id="r-85">-</div></div>
+          <div class="calc-result-item"><div class="cri-label">75%</div><div class="cri-value" id="r-75">-</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-section">
+      <h3>🏋️ Plate Calculator</h3>
+      <p class="cs-desc">Work out which plates to load on each side (assumes Olympic 20kg barbell).</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Target weight (kg)</label><input type="number" id="plate-weight" placeholder="100" step="2.5"></div>
+      </div>
+      <button class="btn btn-primary" onclick="calcPlates()">Calculate plates</button>
+      <div class="calc-result" id="plate-result"></div>
+    </div>
+
+    <div class="calc-section">
+      <h3>⏱ Rest Timer</h3>
+      <p class="cs-desc">Set a rest interval. Vibrates and beeps when time's up.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><button class="btn btn-secondary" onclick="startTimer(45)" style="width:100%">45s</button></div>
+        <div class="calc-field"><button class="btn btn-secondary" onclick="startTimer(60)" style="width:100%">60s</button></div>
+        <div class="calc-field"><button class="btn btn-secondary" onclick="startTimer(90)" style="width:100%">90s</button></div>
+        <div class="calc-field"><button class="btn btn-secondary" onclick="startTimer(120)" style="width:100%">2 min</button></div>
+        <div class="calc-field"><button class="btn btn-secondary" onclick="startTimer(180)" style="width:100%">3 min</button></div>
+        <div class="calc-field"><input type="number" id="custom-timer" placeholder="Custom (s)"><button class="btn btn-primary" style="margin-top:6px;width:100%" onclick="startCustomTimer()">Start</button></div>
+      </div>
+    </div>
+
+    <div class="calc-section">
+      <h3>📓 Journal</h3>
+      <p class="cs-desc">Quick notes on how training felt, sleep, mood, or anything else worth remembering.</p>
+      <div class="form-row" style="grid-template-columns:auto 1fr auto">
+        <select id="journal-mood"><option value="💪">💪 Strong</option><option value="🔥">🔥 Fired up</option><option value="😊">😊 Good</option><option value="😐">😐 Meh</option><option value="😫">😫 Tough</option><option value="😴">😴 Tired</option></select>
+        <input type="text" id="journal-input" placeholder="How did today go?">
+        <button class="btn btn-primary" onclick="addJournal()">Add</button>
+      </div>
+      <div class="journal-list" id="journal-list" style="margin-top:14px"></div>
+    </div>
+  </main>
+</div>
+
+<!-- RECOVERY TAB -->
+<div id="tab-recovery" class="tab-section">
+  <main>
+    <div class="progress-header">
+      <h2>POST-WORKOUT <span>RECOVERY</span></h2>
+    </div>
+    <p style="font-size:13px;color:var(--muted);max-width:620px;margin-bottom:24px">PRSA has a jacuzzi, sauna AND steam room. Use them smart and they'll dramatically speed up your recovery.</p>
+
+    <div class="recovery-grid">
+      <div class="recovery-card">
+        <div class="rc-icon">🧖</div>
+        <h3 style="color:var(--accent)">Sauna</h3>
+        <p>Boosts circulation, reduces next-day soreness, and supports heart health. Studies link regular sauna use with lower inflammation markers.</p>
+        <span class="rc-tag" style="background:rgba(200,245,69,.08);color:var(--accent)">✓ Daily · 10–15 min</span>
+      </div>
+      <div class="recovery-card">
+        <div class="rc-icon">🌊</div>
+        <h3 style="color:var(--accent2)">Jacuzzi</h3>
+        <p>Warm water + jets ease muscle tension and help flush lactic acid. Especially good after <strong style="color:var(--text)">Friday leg day</strong>.</p>
+        <span class="rc-tag" style="background:rgba(69,200,245,.08);color:var(--accent2)">✓ Daily · 10–15 min</span>
+      </div>
+      <div class="recovery-card">
+        <div class="rc-icon">💨</div>
+        <h3 style="color:var(--accent3)">Steam Room</h3>
+        <p>Similar to sauna but moist heat — easier on lungs and great for opening airways. Good alternative if the sauna feels too dry.</p>
+        <span class="rc-tag" style="background:rgba(245,166,35,.08);color:var(--accent3)">✓ Most days · 10–15 min</span>
+      </div>
+    </div>
+
+    <div class="coach-tip" style="margin-bottom:20px">
+      <div class="ct-label">⚠️ Golden Rules</div>
+      <div class="ct-text"><strong style="color:var(--text)">1.</strong> Wait 10–15 minutes after training before entering — let heart rate settle. <strong style="color:var(--text)">2.</strong> Drink water before AND after. <strong style="color:var(--text)">3.</strong> Don't exceed 15 mins in any one room. <strong style="color:var(--text)">4.</strong> Skip all three if dizzy, unwell or dehydrated. <strong style="color:var(--text)">5.</strong> Cold shower afterward further reduces inflammation.</div>
+    </div>
+
+    <div class="calc-section">
+      <h3>💧 Quick-log recovery session</h3>
+      <p class="cs-desc">Track your sauna/steam/jacuzzi minutes to build the habit.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Sauna (min)</label><input type="number" id="rec-sauna" placeholder="0"></div>
+        <div class="calc-field"><label>Steam (min)</label><input type="number" id="rec-steam" placeholder="0"></div>
+        <div class="calc-field"><label>Jacuzzi (min)</label><input type="number" id="rec-jac" placeholder="0"></div>
+        <div class="calc-field"><label>Feel (1–5)</label><input type="number" id="rec-feel" min="1" max="5" placeholder="4"></div>
+      </div>
+      <button class="btn btn-primary" onclick="logRecovery()">Log session</button>
+    </div>
+  </main>
+</div>
+
+<!-- SETTINGS TAB -->
+<div id="tab-settings" class="tab-section">
+  <main>
+    <div class="progress-header">
+      <h2>SETTINGS & <span>DATA</span></h2>
+    </div>
+
+    <div class="calc-section">
+      <h3>🎯 Your daily targets</h3>
+      <p class="cs-desc">Set manually or use the TDEE calculator to compute personalised targets.</p>
+      <div class="calc-grid">
+        <div class="calc-field"><label>Daily Calories</label><input type="number" id="set-kcal" value="2800"></div>
+        <div class="calc-field"><label>Protein (g)</label><input type="number" id="set-protein" value="160"></div>
+        <div class="calc-field"><label>Carbs (g)</label><input type="number" id="set-carbs" value="350"></div>
+        <div class="calc-field"><label>Fats (g)</label><input type="number" id="set-fats" value="90"></div>
+        <div class="calc-field"><label>Water (ml)</label><input type="number" id="set-water" value="3000"></div>
+        <div class="calc-field"><label>Preferred Store</label>
+          <select id="set-store">
+            <option value="average">Average (any)</option>
+            <option value="tesco">Tesco</option>
+            <option value="asda">Asda</option>
+            <option value="aldi">Aldi</option>
+            <option value="lidl">Lidl</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">Save targets</button>
+    </div>
+
+    <div class="calc-section">
+      <h3>📦 Data management</h3>
+      <p class="cs-desc">Your data is stored only on this device. Export to back it up, import to restore on another device.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportData()">📥 Export all data (JSON)</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">📤 Import data</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+        <button class="btn btn-danger" onclick="resetEverything()">🗑 Reset all data</button>
+      </div>
+      <div id="storage-info" style="margin-top:12px;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace"></div>
+    </div>
+
+    <div class="calc-section">
+      <h3>ℹ️ About Bulkr</h3>
+      <p class="cs-desc">Built for PRSA Boston · All data stored locally on your device · Fish-free nutrition · No fruit except in smoothies.</p>
+      <p style="font-size:12px;color:var(--muted);line-height:1.7">Exercise images from <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener" style="color:var(--accent)">Free Exercise DB</a>. Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:var(--accent)">Open-Meteo</a>. Video demos from YouTube (Athlean-X, Jeff Nippard, ScottHermanFitness, Squat University, Buff Dudes).</p>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- TIMER OVERLAY -->
+<div class="timer-overlay" id="timer-overlay">
+  <div>
+    <div class="to-label">Rest timer</div>
+    <div class="to-time" id="to-time">0:00</div>
+  </div>
+  <button class="timer-close" onclick="stopTimer()">✕</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<footer>
+  <p>Bulkr · PRSA Boston · <span class="footer-accent">Built for the muscle & mass journey</span></p>
+  <p id="last-sync">Last opened: <span id="last-opened">Now</span></p>
+</footer>
+<script>
+// ==========================================================================
+// BULKR · PRSA BOSTON · Single-file muscle building tracker
+// All data stored in localStorage (namespaced bulkr_v1_) + IndexedDB for photos
+// ==========================================================================
+
+'use strict';
+
+// ========== STORAGE LAYER ==========
+const DB = {
+  ns: 'bulkr_v1_',
+  get(k, d=null) { try { const v = localStorage.getItem(this.ns+k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) {
+    try { localStorage.setItem(this.ns+k, JSON.stringify(v)); return true; }
+    catch (e) {
+      if (e.name === 'QuotaExceededError') showToast('Storage full — export & clear old data in Settings', 'error');
+      return false;
+    }
+  },
+  del(k) { localStorage.removeItem(this.ns+k); },
+  allKeys() { return Object.keys(localStorage).filter(k => k.startsWith(this.ns)); }
+};
+
+// ========== EXERCISE DATA WITH MULTI-SOURCE VIDEOS ==========
+const exerciseData = {
+  bench: {
+    name: "Barbell Bench Press",
+    summary: "The king of chest exercises — builds size and strength through the entire upper body pushing chain.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+    videos: [
+      { id: "vcBig73ojpE", source: "Jeff Nippard" },
+      { id: "ptpmRrzRtWQ", source: "Jeff Nippard" },
+      { id: "rT7DgCr-3pg", source: "ScottHermanFitness" }
+    ],
+    muscles: { primary: "Pectoralis Major (Chest)", secondary: "Front Delts, Triceps", stabilizers: "Rotator cuff, core" },
+    description: "The barbell bench press is a compound movement where you lower a loaded barbell to your mid-chest and press it back up. It targets the entire chest but with the greatest emphasis on the lower and middle pec fibres.",
+    steps: [
+      "Lie flat on the bench with your eyes directly under the bar. Feet firmly planted.",
+      "Grip the bar slightly wider than shoulder-width. Squeeze your shoulder blades together.",
+      "Unrack the bar and hold it directly over your chest with arms fully extended.",
+      "Lower the bar under control to your mid-chest (nipple line). Don't bounce it off.",
+      "Drive the bar back up in a slight arc, pushing your body down into the bench.",
+      "Keep your feet planted, glutes on the bench, wrists straight throughout."
+    ],
+    mistakes: ["Flaring elbows straight out to 90° — causes shoulder pain", "Bouncing the bar off the chest", "Lifting hips off the bench to cheat", "Not using a spotter when lifting heavy", "Gripping too wide, shortening range"],
+    sets: "3 × 10", rest: "90s rest", restSec: 90
+  },
+  incline: {
+    name: "Dumbbell Incline Press",
+    summary: "Upper-chest focused pressing that gives your chest that 'full' look.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    videos: [
+      { id: "CTB_Jb_UvII", source: "Athlean-X" },
+      { id: "8iPEnn-ltC8", source: "ScottHermanFitness" },
+      { id: "kgr3lCKx6_M", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Upper Chest", secondary: "Front Delts, Triceps", stabilizers: "Core, rotator cuff" },
+    description: "The dumbbell incline press targets the clavicular (upper) head of the pectoralis major — the part of the chest that often lags. Dumbbells allow greater range of motion than a barbell and force each arm to work independently.",
+    steps: [
+      "Set an adjustable bench to 30–45°. Higher angles shift focus to shoulders.",
+      "Sit down with a dumbbell on each thigh.",
+      "Kick the dumbbells up to shoulder level one at a time as you lean back.",
+      "Start with arms extended above upper chest, palms facing forward.",
+      "Lower the dumbbells under control until level with your chest.",
+      "Press up and slightly inward. Don't let the dumbbells clash together."
+    ],
+    mistakes: ["Bench angle too high (>45°) — turns into a shoulder exercise", "Using too much weight and bouncing", "Not going low enough", "Flaring elbows 90° from torso"],
+    sets: "3 × 12", rest: "90s rest", restSec: 90
+  },
+  pecdeck: {
+    name: "Chest Fly (Pec Deck)",
+    summary: "Pure chest isolation — the finisher that gets that deep burn.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    videos: [
+      { id: "hZ0CGRaKwbQ", source: "Fitness Mentors" },
+      { id: "2xyR-Go32Ho", source: "HowTo Gym" },
+      { id: "JYmszQs-mRs", source: "Beginner Guide" }
+    ],
+    muscles: { primary: "Chest (isolation)", secondary: "Front Delts", stabilizers: "Core" },
+    description: "The pec deck is an isolation exercise — working just the chest without much help from other muscles. Because the machine guides the movement, it's very beginner-friendly.",
+    steps: [
+      "Adjust the seat so the handles are level with your mid-chest.",
+      "Sit with your back flat against the pad, feet firmly on the floor.",
+      "Grip the handles with a slight bend in your elbows — keep this locked.",
+      "Bring the handles together in front of your chest. Squeeze hard for a second.",
+      "Slowly let the handles return — feel the stretch across your chest.",
+      "Control the negative — it's where most growth happens."
+    ],
+    mistakes: ["Too much weight, jerking the handles together", "Straightening the arms", "Rushing reps", "Not adjusting the seat height"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  tricepPushdown: {
+    name: "Cable Tricep Pushdown",
+    summary: "A gym staple for building thick, horseshoe-shaped triceps.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    videos: [
+      { id: "6yp_-GcB4ew", source: "Athlean-X" },
+      { id: "9_nHfo7WEVo", source: "Athlean-X" },
+      { id: "2-LAMcpzODU", source: "Form Guide" }
+    ],
+    muscles: { primary: "Triceps", secondary: "Forearms (grip)", stabilizers: "Core, lats" },
+    description: "Cable tricep pushdowns isolate all three heads of the triceps with constant tension throughout the movement. Cables don't let the weight drop — your muscles work the entire rep.",
+    steps: [
+      "Set the cable at the highest position. Attach a rope or straight bar.",
+      "Stand close to the machine, feet shoulder-width.",
+      "Grip with a slight forward lean. Keep elbows tucked tight to your sides.",
+      "Push down until arms are fully extended.",
+      "If using a rope, pull the ends apart at the bottom for a stronger contraction.",
+      "Control the weight back up — don't let it slam."
+    ],
+    mistakes: ["Elbows drifting forward", "Using whole body to push down", "Not fully extending at the bottom", "Gripping too hard"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  overheadExt: {
+    name: "Overhead Tricep Extension",
+    summary: "Targets the long head of the triceps — key for overall arm size.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Inner_Biceps_Curl/0.jpg",
+    videos: [
+      { id: "Fwl0T1_giQ0", source: "Athlean-X" },
+      { id: "JPBVWO6ABwU", source: "Athlean-X" },
+      { id: "popGXI-qs98", source: "Jeff Nippard" }
+    ],
+    muscles: { primary: "Triceps (long head)", secondary: "Shoulders (stability)", stabilizers: "Core" },
+    description: "One of the best exercises for the long head of the triceps — the biggest of the three tricep heads. By pressing overhead, you put this muscle in a fully stretched position, which maximises growth.",
+    steps: [
+      "Sit on a bench with back support, or stand with feet shoulder-width.",
+      "Hold one dumbbell with both hands, palms cupping the upper plate.",
+      "Extend the dumbbell straight overhead, arms fully locked.",
+      "Keep elbows pointing forward — not flared out.",
+      "Lower the dumbbell behind your head in a controlled arc.",
+      "Press back up, focusing on squeezing the triceps."
+    ],
+    mistakes: ["Flaring elbows out to the sides", "Too much weight, arching lower back", "Not going deep enough", "Moving shoulders instead of elbows"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  latPulldown: {
+    name: "Lat Pulldown",
+    summary: "Builds the V-taper by widening the back.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+    videos: [
+      { id: "O94yEoGXtBY", source: "Jeff Nippard" },
+      { id: "CAwf7n6Luuc", source: "ScottHermanFitness" },
+      { id: "lueEJGjTuPQ", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Lats (latissimus dorsi)", secondary: "Biceps, Rear Delts", stabilizers: "Core, Traps" },
+    description: "The lat pulldown is a beginner-friendly alternative to the pull-up. It targets the lats — the wing-like muscles creating the V-shape. Pulling wide makes your waist look smaller by comparison.",
+    steps: [
+      "Sit at the machine and adjust the knee pad to hold your legs firmly.",
+      "Grip the bar slightly wider than shoulder-width, palms forward.",
+      "Sit tall with a slight backward lean (~20°). Chest out.",
+      "Pull the bar down smoothly to your upper chest. Lead with elbows.",
+      "Squeeze shoulder blades together as the bar touches your chest.",
+      "Control the bar back up — don't let it pull you out of the seat."
+    ],
+    mistakes: ["Pulling behind the neck", "Leaning too far back for momentum", "Not leading with elbows", "Too much weight shortening range"],
+    sets: "3 × 10", rest: "90s rest", restSec: 90
+  },
+  seatedRow: {
+    name: "Seated Cable Row",
+    summary: "Builds thickness in the mid-back for that full 3D look.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+    videos: [
+      { id: "7o2oolbmzeI", source: "ScottHermanFitness" },
+      { id: "GZbfZ033f74", source: "ScottHermanFitness" },
+      { id: "UCXxvVItLoM", source: "Bodybuilding.com" }
+    ],
+    muscles: { primary: "Mid-back (rhomboids, mid-traps)", secondary: "Lats, Biceps", stabilizers: "Core, Lower back" },
+    description: "While the lat pulldown builds width, the seated row builds thickness. This horizontal pull hits the middle of your back and rear shoulders — hard to develop elsewhere.",
+    steps: [
+      "Sit with knees slightly bent, feet on the foot plates.",
+      "Grip the handle and sit up tall with a neutral back.",
+      "Pull the handle towards your belly button, squeezing shoulder blades.",
+      "Keep your torso upright — minimal rocking.",
+      "Pause at peak contraction for 1 second.",
+      "Slowly extend your arms back out."
+    ],
+    mistakes: ["Rocking back and forth", "Rounding the lower back", "Pulling to the chest instead of belly", "Rushing the eccentric"],
+    sets: "3 × 10", rest: "90s rest", restSec: 90
+  },
+  dbRow: {
+    name: "Single-Arm Dumbbell Row",
+    summary: "Unilateral back work — corrects imbalances and isolates each lat.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bent_Over_Row/0.jpg",
+    videos: [
+      { id: "gfUg6qWohTk", source: "Athlean-X" },
+      { id: "pYcpY20QaE8", source: "ScottHermanFitness" },
+      { id: "nMFCMNKnLgQ", source: "Buff Dudes" }
+    ],
+    muscles: { primary: "Lats", secondary: "Rhomboids, Biceps, Rear Delts", stabilizers: "Core, Obliques" },
+    description: "Focus on one side of your back at a time. Perfect for beginners who have strength imbalances between dominant and non-dominant sides.",
+    steps: [
+      "Place one knee and one hand on a flat bench. Opposite foot stays planted.",
+      "Grab a dumbbell with the free hand, arm hanging straight down.",
+      "Keep your back flat and parallel to the floor.",
+      "Pull the dumbbell up toward your hip (not chest). Elbow close to body.",
+      "Think about putting your elbow in your back pocket.",
+      "Lower slowly, feel the stretch. Complete reps, then switch."
+    ],
+    mistakes: ["Pulling with arm instead of back", "Rotating the torso", "Pulling toward chest instead of hip", "Too much weight"],
+    sets: "3 × 12 each", rest: "60s rest", restSec: 60
+  },
+  bicepCurl: {
+    name: "Dumbbell Bicep Curl",
+    summary: "The classic. Builds the peak and the size of the bicep.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
+    videos: [
+      { id: "sAq_ocpRh_I", source: "ScottHermanFitness" },
+      { id: "soxrZlIl35U", source: "ScottHermanFitness" },
+      { id: "ykJmrZ5v0Oo", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Biceps", secondary: "Forearms", stabilizers: "Core, Shoulders" },
+    description: "The most direct bicep builder. Using dumbbells instead of a barbell lets you rotate (supinate) your wrist at the top, fully contracting the biceps.",
+    steps: [
+      "Stand tall with a dumbbell in each hand, arms extended, palms facing thighs.",
+      "Keep elbows tucked tight to your sides.",
+      "Curl the weight up, rotating palm to face ceiling as you lift.",
+      "Squeeze the biceps hard at the top — think 'flex'.",
+      "Lower slowly (2–3 seconds) back to the start.",
+      "Can curl both at once or alternate arms."
+    ],
+    mistakes: ["Swinging the body", "Elbows moving forward", "Not controlling the lowering phase", "Partial reps"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  hammerCurl: {
+    name: "Hammer Curl",
+    summary: "Thicker arms and stronger forearms — essential for a complete arm look.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Hammer_Curl/0.jpg",
+    videos: [
+      { id: "zC3nLlEvin4", source: "ScottHermanFitness" },
+      { id: "rbOhYRsd9Ak", source: "ScottHermanFitness" },
+      { id: "iLwGYEstZgY", source: "ScottHermanFitness" }
+    ],
+    muscles: { primary: "Brachialis (under biceps)", secondary: "Biceps, Forearms", stabilizers: "Core" },
+    description: "Targets the brachialis — a muscle under the bicep. Developing it pushes the biceps upward, making them appear taller. Also works the forearms heavily.",
+    steps: [
+      "Stand holding a dumbbell in each hand, palms facing each other (neutral).",
+      "Keep elbows tight to your sides.",
+      "Curl both dumbbells up while keeping palms facing each other.",
+      "Squeeze at the top for a second.",
+      "Lower slowly to starting position.",
+      "Can do both together, alternate, or one at a time."
+    ],
+    mistakes: ["Rotating the wrist during the rep", "Using shoulders to lift", "Swinging the torso", "Going too heavy"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  shoulderPress: {
+    name: "Dumbbell Shoulder Press",
+    summary: "Builds boulder shoulders and carries over to all pressing movements.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Press/0.jpg",
+    videos: [
+      { id: "lfb3ffbrd4Q", source: "Buff Dudes" },
+      { id: "1jYq9QQEWqE", source: "Buff Dudes" },
+      { id: "qEwKCR5JCog", source: "Form Guide" }
+    ],
+    muscles: { primary: "Front & Side Delts", secondary: "Triceps, Upper Chest", stabilizers: "Core, Traps" },
+    description: "A compound movement that builds overall shoulder size. Using dumbbells allows a more natural path and greater range of motion than a barbell.",
+    steps: [
+      "Sit on a bench with back support set to 90°.",
+      "Hold a dumbbell in each hand at shoulder level, palms facing forward.",
+      "Brace your core and press both straight up until arms are extended.",
+      "Don't let the dumbbells clash at the top.",
+      "Lower slowly back to ear level (not lower — you'll hurt your shoulders).",
+      "Repeat with controlled tempo."
+    ],
+    mistakes: ["Flaring elbows too wide (90° from torso)", "Pressing from too low", "Arching lower back excessively", "Going past ears"],
+    sets: "3 × 10", rest: "90s rest", restSec: 90
+  },
+  lateralRaise: {
+    name: "Dumbbell Lateral Raise",
+    summary: "The widening exercise — broader shoulders make the waist look smaller.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+    videos: [
+      { id: "q5sNYB1Q6aM", source: "Athlean-X" },
+      { id: "3VcKaXpzqRo", source: "Form Guide" },
+      { id: "sS77YMMLX-8", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Side Delts (Lateral)", secondary: "Traps (upper)", stabilizers: "Core" },
+    description: "Isolates the side deltoid — the muscle making your shoulders look wide from the front. This is the key for that 'capped shoulder' look. Use lighter weights than you think.",
+    steps: [
+      "Stand with a dumbbell in each hand, arms by sides, palms facing body.",
+      "Keep a slight bend in your elbows throughout.",
+      "Raise both dumbbells out to sides until parallel with floor.",
+      "Lead with your elbows — think of pouring water (pinky slightly up).",
+      "Pause at the top for a moment.",
+      "Lower slowly to start."
+    ],
+    mistakes: ["Using too much weight and swinging", "Raising above shoulder height", "Locking elbows straight or bending too much", "Rushing reps"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  facePull: {
+    name: "Cable Face Pull",
+    summary: "The shoulder-health exercise every lifter should do.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+    videos: [
+      { id: "eMfu-qw0IKs", source: "Athlean-X" },
+      { id: "CDDsaGAzScc", source: "Jeff Nippard" },
+      { id: "rep-qVOkqgk", source: "Form Guide" }
+    ],
+    muscles: { primary: "Rear Delts", secondary: "Rotator Cuff, Rhomboids, Traps", stabilizers: "Core" },
+    description: "Strengthens the rear delts and rotator cuff — small but crucial muscles that keep shoulders healthy for years of benching. Don't skip these.",
+    steps: [
+      "Set a cable at slightly above head height. Attach a rope handle.",
+      "Grip the rope with palms facing down (overhand).",
+      "Step back for tension, stand tall with feet staggered.",
+      "Pull the rope toward your face — aim for your forehead.",
+      "As you pull, rotate hands so thumbs point backward (external rotation).",
+      "Elbows stay high — at or above shoulder level.",
+      "Squeeze the rear delts hard, then slowly return."
+    ],
+    mistakes: ["Pulling to the chest instead of face", "Letting elbows drop", "Too much weight", "Rushing"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  plank: {
+    name: "Plank",
+    summary: "The foundation of a strong, stable core.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+    videos: [
+      { id: "xVrALzPc7dM", source: "Athlean-X" },
+      { id: "wrRIs2Dk_8U", source: "Athlean-X" },
+      { id: "ASdvN_XEl_c", source: "Form Guide" }
+    ],
+    muscles: { primary: "Abs, Transverse Abdominis", secondary: "Obliques, Lower Back, Glutes", stabilizers: "Shoulders, Quads" },
+    description: "An isometric exercise — you hold a position rather than move through reps. Builds deep core strength, the foundation for every other lift in your programme.",
+    steps: [
+      "Forearms on floor, elbows under shoulders, feet hip-width.",
+      "Form a straight line from head to heels.",
+      "Squeeze glutes and brace abs as hard as you can.",
+      "Don't let hips sag down or pike up.",
+      "Keep breathing steadily — don't hold your breath.",
+      "Start with 30 seconds. Build up to 45–60 seconds."
+    ],
+    mistakes: ["Hips sagging down", "Hips too high", "Holding breath", "Looking up — keep neck neutral"],
+    sets: "3 × 45 sec", rest: "60s rest", restSec: 60
+  },
+  cableCrunch: {
+    name: "Kneeling Cable Crunch",
+    summary: "Builds visible abs with heavy, loaded resistance.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Cable_Crunch/0.jpg",
+    videos: [
+      { id: "kc0PRn372lo", source: "Muscle & Strength" },
+      { id: "ntbJP2MwJHk", source: "Form Guide" },
+      { id: "0Y3Sl2AWNNE", source: "Jeff Nippard" }
+    ],
+    muscles: { primary: "Rectus Abdominis (Six-pack)", secondary: "Obliques", stabilizers: "Lats, Core" },
+    description: "Your abs are a muscle. Like any muscle they grow when progressively overloaded. This is one of the only ab exercises where you can easily add weight.",
+    steps: [
+      "Attach a rope to a high cable. Kneel facing the machine.",
+      "Grab the rope and hold at the sides of your head (like headphones).",
+      "Hinge slightly forward so tension is on the cable.",
+      "Round your back, crunch your elbows toward your knees.",
+      "It's a curling motion — not a sit-up. Squeeze your abs.",
+      "Slowly return, feel the stretch across abs."
+    ],
+    mistakes: ["Bending at the hips (pulling with arms)", "Not rounding the back enough", "Too much weight", "Pulling the rope instead of crunching"],
+    sets: "3 × 15", rest: "60s rest", restSec: 60
+  },
+  squat: {
+    name: "Barbell Squat",
+    summary: "The king of leg exercises — builds the whole lower body.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+    videos: [
+      { id: "Yw3s1JTExkU", source: "Alan Thrall" },
+      { id: "7v_V6xiA_AA", source: "Squat University" },
+      { id: "ultWZbUMPL8", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Quads, Glutes", secondary: "Hamstrings, Core", stabilizers: "Lower back, Calves" },
+    description: "The most complete lower-body exercise ever created. Builds quads, glutes and hamstrings simultaneously. For beginners, start with goblet squats to learn the pattern.",
+    steps: [
+      "For goblet: hold a dumbbell at chest. For barbell: unrack onto upper back.",
+      "Feet shoulder-width apart, toes slightly turned out.",
+      "Brace your core as if about to be punched in the stomach.",
+      "Push hips back and bend knees to lower down.",
+      "Descend until thighs are at least parallel to floor.",
+      "Keep chest up, knees tracking over toes.",
+      "Drive through heels to stand back up. Squeeze glutes at top."
+    ],
+    mistakes: ["Knees caving inward", "Rounding the lower back", "Not going deep enough", "Rising onto toes", "Looking up"],
+    sets: "3 × 10", rest: "120s rest", restSec: 120
+  },
+  legPress: {
+    name: "Leg Press Machine",
+    summary: "Quad and glute builder without the balance demands of a squat.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+    videos: [
+      { id: "ZYDTJaAM-gE", source: "Buff Dudes" },
+      { id: "8zWDuWKdBZU", source: "Jeff Nippard" },
+      { id: "IZxyjW7MPJQ", source: "Form Guide" }
+    ],
+    muscles: { primary: "Quads, Glutes", secondary: "Hamstrings", stabilizers: "Core" },
+    description: "Great for beginners because it removes the balance and technique demands of squats. Combined with squats, it's a beginner's dream leg workout.",
+    steps: [
+      "Sit with your back firmly against the pad.",
+      "Feet on the platform shoulder-width apart, in the middle.",
+      "Release the safety handles, lower the platform under control.",
+      "Lower until knees are ~90° — thighs close to chest.",
+      "Don't let lower back round or lift off the pad.",
+      "Press back up through your heels.",
+      "Don't lock the knees at the top."
+    ],
+    mistakes: ["Placing feet too low (bad for knees)", "Locking knees completely", "Bouncing the plate off your chest", "Lower back rounding at bottom"],
+    sets: "3 × 12", rest: "90s rest", restSec: 90
+  },
+  rdl: {
+    name: "Romanian Deadlift",
+    summary: "The best exercise for hamstrings and glutes.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift_with_Dumbbells/0.jpg",
+    videos: [
+      { id: "jEy_czb3RKA", source: "Alan Thrall" },
+      { id: "2SHsk9AzdjA", source: "Buff Dudes" },
+      { id: "FQ6cWuPnNv0", source: "ScottHermanFitness" }
+    ],
+    muscles: { primary: "Hamstrings, Glutes", secondary: "Lower back, Core", stabilizers: "Upper back, Grip" },
+    description: "A hip-hinge movement that builds the back of the body. One of the most important movements for a balanced physique — prevents the 'chicken legs' look.",
+    steps: [
+      "Stand holding a dumbbell in each hand at thighs, feet hip-width.",
+      "Keep a slight bend in your knees — this stays constant.",
+      "Push hips straight back, not down. Dumbbells slide down thighs.",
+      "Keep back flat and chest up. Stop when you feel a hamstring stretch.",
+      "Don't let lower back round — stop before it does.",
+      "Drive hips forward to stand. Squeeze glutes at top."
+    ],
+    mistakes: ["Bending knees too much (becomes a squat)", "Rounding the lower back", "Looking up straining neck", "Weights drifting from body"],
+    sets: "3 × 10", rest: "90s rest", restSec: 90
+  },
+  legCurl: {
+    name: "Leg Curl Machine",
+    summary: "Hamstring isolation for balanced leg development.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
+    videos: [
+      { id: "PXG69tKDHoc", source: "Renaissance Periodization" },
+      { id: "jNC3aYBHL1I", source: "Jeff Nippard" },
+      { id: "1Tq3QdYUuHs", source: "Form Guide" }
+    ],
+    muscles: { primary: "Hamstrings", secondary: "Calves (gastrocnemius)", stabilizers: "Core, Glutes" },
+    description: "Isolates the hamstrings — squats and leg presses don't do this well. Strong hamstrings balance quads, improve knee health, and give legs a fuller look.",
+    steps: [
+      "Adjust so the pad rests just above your Achilles tendon.",
+      "Lie face down (or sit) and grip the handles.",
+      "Curl your heels up toward your glutes, contracting hamstrings hard.",
+      "Squeeze at the top for a second.",
+      "Lower slowly — take 3 seconds on the way down.",
+      "The slow eccentric is where most growth happens."
+    ],
+    mistakes: ["Rushing the negative", "Too much weight, lifting hips off pad", "Partial reps", "Arching the lower back"],
+    sets: "3 × 12", rest: "60s rest", restSec: 60
+  },
+  calfRaise: {
+    name: "Calf Raise",
+    summary: "Nothing finishes a physique like developed calves.",
+    img: "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
+    videos: [
+      { id: "21inrjhoFkQ", source: "Jeff Nippard" },
+      { id: "lUeI-IwVXFM", source: "Athlean-X" },
+      { id: "3jTwNTm1EBE", source: "Athlean-X" }
+    ],
+    muscles: { primary: "Gastrocnemius (upper calf)", secondary: "Soleus (lower calf)", stabilizers: "Ankles, Core" },
+    description: "Calves are a stubborn muscle that need high volume and full range of motion. Standing raises target the larger gastrocnemius — what gives the calf its diamond shape.",
+    steps: [
+      "Stand on the machine with balls of your feet on the platform.",
+      "Let heels drop as low as they can — feel a deep stretch.",
+      "Push up onto toes as high as possible — full extension.",
+      "Pause at the top for a beat and squeeze.",
+      "Lower slowly back to full stretch.",
+      "Legs mostly straight — slight knee bend is fine."
+    ],
+    mistakes: ["Partial range of motion", "Bouncing at the bottom", "Using momentum from knees", "Too much weight"],
+    sets: "4 × 15", rest: "45s rest", restSec: 45
+  }
+};
+</script>
+<script>
+// ========== DAY PLANS ==========
+const days = [
+  {
+    name:"Monday", num:"01", focus:"CHEST & <span>TRICEPS</span>", duration:"⏱ 60 mins",
+    warmup:"5 min treadmill walk + 10 arm circles each direction",
+    exercises:["bench","incline","pecdeck","tricepPushdown","overheadExt"],
+    tip:"Eat a protein-rich meal within 1–2 hours after training. Aim for 30–40g protein to kickstart muscle repair."
+  },
+  {
+    name:"Tuesday", num:"02", focus:"BACK & <span>BICEPS</span>", duration:"⏱ 60 mins + swim",
+    warmup:"5 min rowing machine + 10 band pull-aparts",
+    exercises:["latPulldown","seatedRow","dbRow","bicepCurl","hammerCurl"],
+    swim:{
+      title:"BONUS: Swimming Session", subtitle:"Active Recovery · ~15–20 mins",
+      laps:[{n:"4–6",label:"Lengths easy freestyle"},{n:"4",label:"Lengths backstroke"},{n:"2–4",label:"Lengths cool-down"}],
+      tip:"Tuesday swimming is <strong>active recovery</strong>. Water resistance gently moves blood through your back and biceps, reducing soreness. No sprinting."
+    },
+    tip:"Focus on feeling your back muscles working — beginners often rely too much on arms. Lighten the weight if you can't feel your lats."
+  },
+  {
+    name:"Wednesday", num:"03", focus:"REST & <span>RECOVER</span>", duration:"💤 Recovery Day",
+    isRest:true,
+    restNote:"Your muscles don't grow in the gym — they grow here. Take today off from weights. Stay hydrated, hit your protein, get 7–9 hours of sleep. You can still use the sauna or jacuzzi at PRSA for passive recovery."
+  },
+  {
+    name:"Thursday", num:"04", focus:"SHOULDERS & <span>CORE</span>", duration:"⏱ 60 mins",
+    warmup:"5 min bike + 10 shoulder circles + 10 band pull-aparts",
+    exercises:["shoulderPress","lateralRaise","facePull","plank","cableCrunch"],
+    tip:"Face pulls are one of the most underrated beginner exercises. They balance out all the pressing you do on Monday and protect your shoulders for years."
+  },
+  {
+    name:"Friday", num:"05", focus:"LEGS & <span>GLUTES</span>", duration:"⏱ 60 mins + swim",
+    warmup:"5 min incline treadmill walk + 10 bodyweight squats",
+    exercises:["squat","legPress","rdl","legCurl","calfRaise"],
+    swim:{
+      title:"BONUS: Swimming Finisher", subtitle:"Power Cool-Down · ~20 mins",
+      laps:[{n:"4",label:"Lengths steady freestyle"},{n:"4",label:"Lengths breaststroke"},{n:"2–4",label:"Lengths easy float"}],
+      tip:"Friday swimming after legs is the <strong>best combination in this plan</strong>. Pool water immediately reduces leg inflammation. Breaststroke stretches hip flexors and adductors."
+    },
+    tip:"Legs are your biggest muscle group — they need the most calories and protein to recover. After this session, head to the jacuzzi."
+  }
+];
+
+// ========== MEAL DATA — 58 RECIPES ==========
+const mealData = [
+  // ===== BREAKFAST (12) =====
+  { id:'b1', type:'breakfast', title:'Full English Breakfast', emoji:'🍳',
+    img:'https://www.themealdb.com/images/media/meals/utxryw1511721587.jpg',
+    desc:'Bacon, sausages, eggs, beans, mushrooms, tomato, buttered toast. The ultimate bulking breakfast.',
+    kcal:900, protein:50, prep:'20 min', serves:1,
+    ingredients:['2 pork sausages','3 rashers bacon','2 large eggs','1 tin baked beans 400g','2 slices sourdough bread','4 mushrooms','1 tomato','butter 250g'],
+    instructions:['Start sausages on medium heat — need ~15 mins.','Halfway through add bacon and mushrooms.','Heat beans in a separate pot.','In another pan fry tomatoes and eggs.','Toast the bread.','Plate up and enjoy.'] },
+  { id:'b2', type:'breakfast', title:'Scrambled Eggs on Toast with Cheese', emoji:'🧀',
+    img:'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
+    desc:'4 eggs, mature cheddar, thick-buttered granary toast. Fast and protein-dense.',
+    kcal:650, protein:38, prep:'10 min', serves:1,
+    ingredients:['4 large eggs','mature cheddar cheese 400g','2 slices sourdough bread','butter 250g','whole milk 2L'],
+    instructions:['Whisk eggs with a splash of milk, salt & pepper.','Melt butter in pan over low heat.','Add eggs, stir gently until just set.','Add grated cheddar at the end, fold in.','Toast and butter bread generously.','Pile eggs on top.'] },
+  { id:'b3', type:'breakfast', title:'Bacon & Egg Muffin Stack', emoji:'🥓',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Two English muffins, back bacon, fried eggs, melted cheese. DIY McMuffin upgrade.',
+    kcal:720, protein:42, prep:'12 min', serves:1,
+    ingredients:['2 english muffins','3 rashers bacon','2 large eggs','mature cheddar cheese 400g','butter 250g'],
+    instructions:['Fry bacon until crispy, set aside.','Fry 2 eggs in bacon fat.','Toast muffin halves, butter them.','Assemble: muffin → cheese → bacon → egg → muffin.','Stack for double.'] },
+  { id:'b4', type:'breakfast', title:'Greek Yogurt & Granola Bowl', emoji:'🥣',
+    img:'https://www.themealdb.com/images/media/meals/yvpuuy1511797244.jpg',
+    desc:'Full-fat Greek yogurt, granola, honey, peanut butter. Fast, no-cook, 40g protein.',
+    kcal:600, protein:40, prep:'3 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g','granola 500g','honey 340g','peanut butter 340g'],
+    instructions:['Add 300g yogurt to a bowl.','Top with 60g granola.','Drizzle 1 tbsp honey and 1 tbsp PB.','Mix lightly and enjoy.'] },
+  { id:'b5', type:'breakfast', title:'Peanut Butter Porridge', emoji:'🥜',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Oats in whole milk, 2 tbsp PB, scoop whey, honey. Classic muscle-gain breakfast.',
+    kcal:650, protein:32, prep:'8 min', serves:1,
+    ingredients:['rolled oats 1kg','whole milk 2L','peanut butter 340g','honey 340g'],
+    instructions:['Combine 80g oats and 300ml milk in a pan.','Cook 4–5 mins stirring regularly.','Remove from heat, stir in whey if using (off-heat prevents clumping).','Top with 2 tbsp PB and drizzle honey.'] },
+  { id:'b6', type:'breakfast', title:'Cheese & Ham Omelette', emoji:'🍳',
+    img:'https://www.themealdb.com/images/media/meals/yyrrxr1511905569.jpg',
+    desc:'4-egg omelette, wafer-thin ham, cheddar, buttered toast.',
+    kcal:580, protein:45, prep:'10 min', serves:1,
+    ingredients:['4 large eggs','mature cheddar cheese 400g','2 slices sourdough bread','butter 250g'],
+    instructions:['Whisk 4 eggs with salt & pepper.','Melt butter in non-stick pan.','Pour eggs, swirl to coat.','When just set, add ham and cheese to one half.','Fold, slide onto plate with buttered toast.'] },
+  { id:'b7', type:'breakfast', title:'Bangers & Eggs', emoji:'🍳',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'3 Lincolnshire sausages, 2 fried eggs, beans, toast. Hearty start to the day.',
+    kcal:780, protein:44, prep:'18 min', serves:1,
+    ingredients:['2 pork sausages','2 large eggs','1 tin baked beans 400g','2 slices sourdough bread','butter 250g'],
+    instructions:['Cook sausages 15 mins in a pan, turning.','Heat beans in separate pot.','Fry eggs in butter.','Toast bread.','Plate it all up.'] },
+  { id:'b8', type:'breakfast', title:'Chorizo Shakshuka', emoji:'🍳',
+    img:'https://www.themealdb.com/images/media/meals/1588171606.jpg',
+    desc:'Eggs poached in spiced tomato sauce with chorizo. One-pan wonder.',
+    kcal:620, protein:35, prep:'25 min', serves:2,
+    ingredients:['4 large eggs','1 tin chopped tomatoes 400g','1 onion 1kg bag','3 bell peppers','olive oil 500ml','mature cheddar cheese 400g'],
+    instructions:['Chop onion and peppers, fry in oil 5 mins.','Add spices (cumin, paprika, chilli).','Add tomatoes, simmer 10 mins.','Make 4 wells, crack eggs in.','Cover 5–6 mins until whites set.','Crumble cheese on top.'] },
+  { id:'b9', type:'breakfast', title:'Overnight Protein Oats', emoji:'🌾',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Oats, milk, Greek yogurt, whey, cocoa. Make the night before, grab and go.',
+    kcal:550, protein:35, prep:'5 min + overnight', serves:1,
+    ingredients:['rolled oats 1kg','whole milk 2L','full-fat greek yogurt 500g','honey 340g'],
+    instructions:['Combine 60g oats, 200ml milk, 100g yogurt in a jar.','Add 1 tsp cocoa and 1 tbsp honey.','Stir, refrigerate overnight.','Eat cold in the morning.'] },
+  { id:'b10', type:'breakfast', title:'Breakfast Burrito', emoji:'🌯',
+    img:'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
+    desc:'Tortilla, scrambled eggs, chorizo, cheese, black beans, salsa.',
+    kcal:750, protein:40, prep:'15 min', serves:1,
+    ingredients:['1 pack tortilla wraps (8)','3 large eggs','3 rashers bacon','mature cheddar cheese 400g','1 tin kidney beans 400g'],
+    instructions:['Fry bacon and chop.','Scramble eggs with bacon.','Heat wrap in pan 30s each side.','Pile eggs, cheese, beans into middle.','Fold sides, roll tight.','Pan-press seam-down for 1 min.'] },
+  { id:'b11', type:'breakfast', title:'Cottage Cheese Pancakes', emoji:'🥞',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Oats, eggs, cottage cheese blended. 45g protein without whey powder.',
+    kcal:620, protein:45, prep:'15 min', serves:1,
+    ingredients:['rolled oats 1kg','3 large eggs','full-fat greek yogurt 500g','honey 340g','butter 250g'],
+    instructions:['Blend 60g oats, 2 eggs, 150g cottage cheese/yogurt until smooth.','Heat butter in pan.','Pour small pancakes, flip when bubbly.','Stack, drizzle honey.'] },
+  { id:'b12', type:'breakfast', title:'Cheesy Beans on Toast', emoji:'🫘',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Heinz beans, grated cheddar, 2 slices buttered granary. Classic UK comfort.',
+    kcal:560, protein:28, prep:'8 min', serves:1,
+    ingredients:['1 tin baked beans 400g','mature cheddar cheese 400g','2 slices sourdough bread','butter 250g'],
+    instructions:['Heat beans in pot until bubbling.','Toast bread thickly, butter generously.','Pile beans on top.','Smother with grated cheddar — heat will melt it.'] },
+
+  // ===== LUNCH (13) =====
+  { id:'l1', type:'lunch', title:'Chicken, Rice & Broccoli Bowl', emoji:'🍚',
+    img:'https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg',
+    desc:'The most classic muscle-building meal in existence. Simple, effective.',
+    kcal:650, protein:55, prep:'25 min', serves:1,
+    ingredients:['chicken breast fillets 1kg','basmati rice 1kg','1 broccoli head','olive oil 500ml'],
+    instructions:['Cook 80g rice according to pack.','Season 150g chicken with garlic powder, paprika, salt, pepper.','Cook in oil 5–6 mins each side.','Steam broccoli 4–5 mins.','Slice chicken, serve over rice with broccoli.','Drizzle soy sauce.'] },
+  { id:'l2', type:'lunch', title:'Chicken & Bacon Jacket Potato', emoji:'🥔',
+    img:'https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg',
+    desc:'Large jacket, shredded chicken, bacon, cheese, sour cream. Loaded.',
+    kcal:750, protein:48, prep:'75 min', serves:1,
+    ingredients:['1kg baking potatoes','chicken breast fillets 1kg','3 rashers bacon','mature cheddar cheese 400g','butter 250g'],
+    instructions:['Bake potato 60–75 mins at 200°C.','Cook chicken and bacon, chop/shred.','Slice potato open, butter it.','Pile chicken and bacon in.','Top with cheese, let it melt.'] },
+  { id:'l3', type:'lunch', title:'Coronation Chicken Sandwich', emoji:'🥪',
+    img:'https://www.themealdb.com/images/media/meals/1550441882.jpg',
+    desc:'Chicken in curried mayo with sultanas on granary.',
+    kcal:700, protein:42, prep:'12 min', serves:1,
+    ingredients:['chicken breast fillets 1kg','mayonnaise 500g','2 slices sourdough bread','butter 250g'],
+    instructions:['Shred cooked chicken.','Mix with mayo, 1 tsp curry powder, handful sultanas.','Spread butter on bread.','Pile chicken mix on, top with second slice.','Slice diagonal.'] },
+  { id:'l4', type:'lunch', title:'Chicken Tikka Wrap', emoji:'🌯',
+    img:'https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg',
+    desc:'Marinated chicken, naan-style wrap, salad, mint yogurt.',
+    kcal:650, protein:45, prep:'30 min', serves:1,
+    ingredients:['chicken breast fillets 1kg','full-fat greek yogurt 500g','1 pack tortilla wraps (8)','olive oil 500ml'],
+    instructions:['Dice chicken, marinate in yogurt + tikka paste 20 mins.','Fry in oil 8 mins until cooked.','Warm wrap.','Spread yogurt, add chicken and salad.','Roll tight, slice.'] },
+  { id:'l5', type:'lunch', title:'Ploughmans (Ham, Cheese, Pickle)', emoji:'🥖',
+    img:'https://www.themealdb.com/images/media/meals/tpqxuw1463733106.jpg',
+    desc:'Thick ham, cheddar, Branston, crusty bread. British classic.',
+    kcal:720, protein:40, prep:'5 min', serves:1,
+    ingredients:['mature cheddar cheese 400g','2 slices sourdough bread','butter 250g'],
+    instructions:['Thick slices of bread, buttered.','Layer ham, cheddar, crispy lettuce.','Spread Branston pickle.','Top slice on.'] },
+  { id:'l6', type:'lunch', title:'Leftover Roast Beef Sandwich', emoji:'🥪',
+    img:'https://www.themealdb.com/images/media/meals/sytuqu1511553755.jpg',
+    desc:'Cold roast beef, horseradish, mustard, white roll.',
+    kcal:680, protein:48, prep:'5 min', serves:1,
+    ingredients:['2 slices sourdough bread','mayonnaise 500g','butter 250g'],
+    instructions:['Butter thick slices of bread.','Mix 1 tsp horseradish with mayo.','Spread on one slice.','Layer sliced beef, mustard on other slice.','Combine and devour.'] },
+  { id:'l7', type:'lunch', title:'Chicken Caesar Wrap', emoji:'🌯',
+    img:'https://www.themealdb.com/images/media/meals/1520083578.jpg',
+    desc:'Grilled chicken, bacon bits, parmesan, Caesar. Fish-free version.',
+    kcal:680, protein:45, prep:'10 min', serves:1,
+    ingredients:['chicken breast fillets 1kg','3 rashers bacon','mayonnaise 500g','1 pack tortilla wraps (8)','mature cheddar cheese 400g'],
+    instructions:['Cook chicken 12 mins, slice.','Crisp bacon, chop.','Mix mayo with lemon, garlic, pepper (fish-free Caesar).','Toss lettuce with dressing.','Pile chicken, bacon, parmesan into wrap.','Roll tight.'] },
+  { id:'l8', type:'lunch', title:'Steak & Cheese Panini', emoji:'🥩',
+    img:'https://www.themealdb.com/images/media/meals/1550442508.jpg',
+    desc:'Minute steak, caramelised onions, cheddar, pressed.',
+    kcal:820, protein:50, prep:'15 min', serves:1,
+    ingredients:['1 sirloin steak 225g','1 onion 1kg bag','mature cheddar cheese 400g','2 slices sourdough bread','butter 250g'],
+    instructions:['Fry sliced onion in butter 10 mins until soft.','Season steak, pan-fry 2 mins each side, rest, slice.','Assemble: bread, cheese, steak, onions, cheese, bread.','Butter outsides.','Pan-press 2–3 mins each side until gold.'] },
+  { id:'l9', type:'lunch', title:'Leftover Chilli & Rice', emoji:'🌶',
+    img:'https://www.themealdb.com/images/media/meals/wpputv1511787955.jpg',
+    desc:'Beef chilli, kidney beans, basmati, sour cream.',
+    kcal:780, protein:48, prep:'8 min (reheat)', serves:1,
+    ingredients:['basmati rice 1kg','full-fat greek yogurt 500g','mature cheddar cheese 400g'],
+    instructions:['Reheat chilli in pot or microwave.','Cook 80g rice fresh.','Serve chilli over rice.','Top with yogurt as sour cream, grated cheese.'] },
+  { id:'l10', type:'lunch', title:'Pork & Stuffing Bap', emoji:'🥓',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Roast pork, sage stuffing, apple sauce, crusty bap.',
+    kcal:700, protein:40, prep:'10 min', serves:1,
+    ingredients:['1 pack brioche burger buns (4)','butter 250g'],
+    instructions:['Warm a bap.','Pile sliced roast pork inside.','Add stuffing (shop-bought fine).','Dollop apple sauce.','Crispy crackling if you have it.'] },
+  { id:'l11', type:'lunch', title:'Halloumi & Chorizo Grain Bowl', emoji:'🧀',
+    img:'https://www.themealdb.com/images/media/meals/1550442508.jpg',
+    desc:'Halloumi, chorizo, couscous, peppers, hummus.',
+    kcal:780, protein:45, prep:'15 min', serves:1,
+    ingredients:['3 bell peppers','olive oil 500ml','mature cheddar cheese 400g'],
+    instructions:['Cook couscous according to pack.','Pan-fry halloumi slices until golden.','Fry chorizo until crispy.','Char peppers.','Assemble bowl: couscous base, halloumi, chorizo, peppers.','Dollop hummus.'] },
+  { id:'l12', type:'lunch', title:'Chicken Pesto Pasta Salad', emoji:'🍝',
+    img:'https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg',
+    desc:'Pasta, chicken, pesto, mozzarella. Meal-prep friendly (makes 3).',
+    kcal:620, protein:45, prep:'20 min', serves:3,
+    ingredients:['500g spaghetti','chicken breast fillets 1kg','190g pesto jar','mature cheddar cheese 400g','olive oil 500ml'],
+    instructions:['Cook pasta, drain, cool.','Season chicken, cook 5 min each side, slice.','Combine pasta, pesto, chicken, mozzarella, tomatoes.','Add rocket, toss.','Store portions in fridge 3 days.'] },
+  { id:'l13', type:'lunch', title:'Beef & Stilton Baguette', emoji:'🥖',
+    img:'https://www.themealdb.com/images/media/meals/1550442508.jpg',
+    desc:'Roast beef, melted Stilton, rocket, horseradish mayo.',
+    kcal:760, protein:48, prep:'8 min', serves:1,
+    ingredients:['2 slices sourdough bread','mayonnaise 500g','butter 250g'],
+    instructions:['Split a baguette lengthways.','Butter, spread horseradish mayo.','Layer sliced roast beef.','Crumble Stilton on top.','Grill 2 mins to melt.','Add rocket, close, slice.'] },
+
+  // ===== DINNER (18) =====
+  { id:'d1', type:'dinner', title:'Steak, Sweet Potato & Veg', emoji:'🥩',
+    img:'https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg',
+    desc:'A proper muscle-building dinner. Iron, protein, complex carbs.',
+    kcal:750, protein:50, prep:'25 min', serves:1,
+    ingredients:['1 ribeye steak 225g','1kg sweet potatoes','1 broccoli head','butter 250g','olive oil 500ml'],
+    instructions:['Bake sweet potato 45 mins at 200°C.','Rest steak at room temp 30 mins, season heavily.','Heat heavy pan until smoking.','Cook 3–4 mins each side for medium-rare.','Last minute: add butter, garlic, herbs. Baste.','Rest 5 mins before slicing.','Steam greens, serve together.'] },
+  { id:'d2', type:'dinner', title:'Spaghetti Bolognese', emoji:'🍝',
+    img:'https://www.themealdb.com/images/media/meals/sutysw1468247559.jpg',
+    desc:'The ultimate crowd-pleaser. Makes 4 portions.',
+    kcal:820, protein:55, prep:'40 min', serves:4,
+    ingredients:['500g lean beef mince 5%','500g spaghetti','1 tin chopped tomatoes 400g','1 onion 1kg bag','1 carrot 1kg','200g tomato puree','mature cheddar cheese 400g','olive oil 500ml'],
+    instructions:['Sauté onion, carrot, celery in oil 8 mins.','Add garlic 1 min, then mince, brown.','Add tomato puree, tinned tomatoes, stock, herbs.','Simmer low 25–30 mins.','Cook pasta in salted water.','Drain, toss with sauce. Parmesan.'] },
+  { id:'d3', type:'dinner', title:'Shepherd\'s Pie', emoji:'🥧',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Lamb mince, veg, mash with cheddar topping. Freezes brilliantly.',
+    kcal:780, protein:50, prep:'50 min', serves:4,
+    ingredients:['500g lamb mince','1kg baking potatoes','1 onion 1kg bag','1 carrot 1kg','200g tomato puree','mature cheddar cheese 400g','butter 250g','whole milk 2L'],
+    instructions:['Boil potatoes 15–20 mins, mash with butter, milk, salt.','Brown mince, add onion and carrots, cook 5 mins.','Add tomato paste, stock, Worcestershire, peas.','Simmer 15 mins, transfer to dish.','Top with mash, rough the top with fork.','Grated cheese on top.','Bake 200°C for 20 mins until golden.'] },
+  { id:'d4', type:'dinner', title:'Cottage Pie', emoji:'🥧',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Beef mince version of shepherd\'s pie. Equally comforting.',
+    kcal:760, protein:52, prep:'50 min', serves:4,
+    ingredients:['500g beef mince 10%','1kg baking potatoes','1 onion 1kg bag','1 carrot 1kg','mature cheddar cheese 400g','butter 250g','whole milk 2L'],
+    instructions:['Same as shepherd\'s pie but with beef mince.','Boil and mash spuds.','Brown mince with onion and carrot.','Layer in dish, top with mash.','Cheese, bake 200°C for 20 mins.'] },
+  { id:'d5', type:'dinner', title:'Beef Lasagne', emoji:'🇮🇹',
+    img:'https://www.themealdb.com/images/media/meals/1529444830.jpg',
+    desc:'Layered mince ragu, béchamel, mozzarella. Makes 4–6 portions.',
+    kcal:880, protein:58, prep:'60 min', serves:6,
+    ingredients:['500g beef mince 10%','1 tin chopped tomatoes 400g','1 onion 1kg bag','butter 250g','whole milk 2L','mature cheddar cheese 400g'],
+    instructions:['Make bolognese sauce.','Make béchamel: butter, flour, milk.','Layer: sauce, pasta, béchamel, pasta, sauce.','Repeat 3 layers.','Top with grated cheese.','Bake 40 mins at 180°C.'] },
+  { id:'d6', type:'dinner', title:'Chicken Tikka Masala & Rice', emoji:'🍛',
+    img:'https://www.themealdb.com/images/media/meals/mopmyv1511784795.jpg',
+    desc:'Creamy tomato curry, basmati, peshwari naan.',
+    kcal:850, protein:55, prep:'35 min', serves:3,
+    ingredients:['chicken breast fillets 1kg','1 onion 1kg bag','1 tin chopped tomatoes 400g','1 tin coconut milk 400ml','basmati rice 1kg','2 naan breads'],
+    instructions:['Dice chicken, marinate in yogurt + tikka 20 mins.','Fry onions in pan 5 mins.','Add chicken, brown.','Add tomato paste, tinned tomatoes, coconut milk.','Simmer 15 mins.','Serve over basmati with warm naan.'] },
+  { id:'d7', type:'dinner', title:'Sunday Roast Chicken Dinner', emoji:'🍗',
+    img:'https://www.themealdb.com/images/media/meals/ysxwuq1487323065.jpg',
+    desc:'Roast chicken, spuds, Yorkshires, stuffing, gravy. The big one.',
+    kcal:950, protein:60, prep:'90 min', serves:4,
+    ingredients:['chicken breast fillets 1kg','1kg baking potatoes','1 broccoli head','1 carrot 1kg','butter 250g','olive oil 500ml'],
+    instructions:['Roast chicken at 200°C (~1 hr for a small bird).','Par-boil potatoes 10 mins, roast in goose fat 45 mins.','Make Yorkshires: eggs, flour, milk batter — 220°C 25 mins.','Roast carrots, boil peas.','Make gravy from pan juices.','Serve with stuffing.'] },
+  { id:'d8', type:'dinner', title:'Toad in the Hole', emoji:'🌭',
+    img:'https://www.themealdb.com/images/media/meals/1529444113.jpg',
+    desc:'Pork sausages in Yorkshire batter, onion gravy, mash.',
+    kcal:820, protein:40, prep:'45 min', serves:4,
+    ingredients:['2 pork sausages','1 onion 1kg bag','1kg baking potatoes','3 large eggs','butter 250g','whole milk 2L'],
+    instructions:['Heat oven to 220°C with fat in tray.','Brown sausages in tray 5 mins.','Pour Yorkshire batter (eggs, flour, milk) over.','Bake 25–30 mins until risen.','Make onion gravy alongside.','Serve with mash.'] },
+  { id:'d9', type:'dinner', title:'Bangers & Mash', emoji:'🥔',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Lincolnshire sausages, buttery mash, peas, onion gravy.',
+    kcal:780, protein:42, prep:'30 min', serves:2,
+    ingredients:['2 pork sausages','1kg baking potatoes','1 onion 1kg bag','butter 250g','whole milk 2L'],
+    instructions:['Fry sausages 15 mins, turning.','Boil potatoes 15 mins, mash with butter and milk.','Fry sliced onions in pan, make gravy.','Plate: sausages, mash, peas, gravy.'] },
+  { id:'d10', type:'dinner', title:'Chilli Con Carne', emoji:'🌶',
+    img:'https://www.themealdb.com/images/media/meals/wpputv1511787955.jpg',
+    desc:'Beef mince, kidney beans, rice. Makes 3 portions, freezes well.',
+    kcal:780, protein:50, prep:'35 min', serves:3,
+    ingredients:['500g lean beef mince 5%','1 tin kidney beans 400g','1 tin chopped tomatoes 400g','1 onion 1kg bag','3 bell peppers','200g tomato puree','basmati rice 1kg','full-fat greek yogurt 500g','mature cheddar cheese 400g'],
+    instructions:['Brown mince high heat.','Add onion, garlic, pepper 3–4 mins.','Chilli powder, cumin, paprika, tomato paste.','Add tomatoes and kidney beans, simmer 15 mins.','Cook rice separately.','Serve with yogurt and cheese.'] },
+  { id:'d11', type:'dinner', title:'Chicken Kiev with Mash', emoji:'🍗',
+    img:'https://www.themealdb.com/images/media/meals/ysxwuq1487323065.jpg',
+    desc:'Breaded garlic-butter chicken, mash, green beans.',
+    kcal:820, protein:55, prep:'45 min', serves:2,
+    ingredients:['chicken breast fillets 1kg','butter 250g','1kg baking potatoes','3 large eggs','olive oil 500ml'],
+    instructions:['Mix soft butter with garlic and parsley, freeze.','Cut pocket in chicken, stuff with butter.','Flour, egg, breadcrumb.','Fry in oil 3 mins then oven 15 mins at 180°C.','Serve with buttery mash and beans.'] },
+  { id:'d12', type:'dinner', title:'Beef Stew & Dumplings', emoji:'🍲',
+    img:'https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg',
+    desc:'Slow-cooked beef shin, suet dumplings, root veg.',
+    kcal:880, protein:55, prep:'3 hours', serves:4,
+    ingredients:['1 ribeye steak 225g','1 onion 1kg bag','1 carrot 1kg','butter 250g'],
+    instructions:['Brown beef chunks, set aside.','Fry onion and carrot.','Return beef, cover with stock.','Simmer 2+ hours low.','Mix flour and suet for dumplings, add in last 20 mins.','Season well.'] },
+  { id:'d13', type:'dinner', title:'Lamb Rogan Josh & Rice', emoji:'🍛',
+    img:'https://www.themealdb.com/images/media/meals/mopmyv1511784795.jpg',
+    desc:'Spiced lamb, basmati, garlic naan.',
+    kcal:820, protein:50, prep:'75 min', serves:3,
+    ingredients:['500g lamb mince','1 onion 1kg bag','1 tin chopped tomatoes 400g','basmati rice 1kg','2 naan breads','full-fat greek yogurt 500g'],
+    instructions:['Brown lamb chunks.','Fry onion and spices.','Return lamb, add tomatoes and stock.','Simmer 1 hour until tender.','Stir in yogurt at end.','Serve with rice and naan.'] },
+  { id:'d14', type:'dinner', title:'Pork Chops & Mash', emoji:'🐖',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Thick chops, mustard mash, apple sauce, greens.',
+    kcal:780, protein:55, prep:'25 min', serves:1,
+    ingredients:['1 ribeye steak 225g','1kg baking potatoes','butter 250g','whole milk 2L'],
+    instructions:['Season chops well.','Pan-fry 4 mins each side, finish in oven 5 mins.','Boil and mash potatoes with butter + milk + mustard.','Serve with apple sauce and greens.'] },
+  { id:'d15', type:'dinner', title:'Steak, Chips & Peppercorn Sauce', emoji:'🥩',
+    img:'https://www.themealdb.com/images/media/meals/wrssvt1511556563.jpg',
+    desc:'Sirloin, thick-cut chips, creamy pepper sauce.',
+    kcal:900, protein:60, prep:'30 min', serves:1,
+    ingredients:['1 sirloin steak 225g','1kg baking potatoes','butter 250g','olive oil 500ml'],
+    instructions:['Cut potatoes into chips, par-boil 5 mins.','Oven at 220°C with oil 25 mins.','Rest steak, season, fry 3 mins each side.','Make peppercorn sauce: brandy, stock, cream, crushed peppercorns.','Plate up.'] },
+  { id:'d16', type:'dinner', title:'Chicken Fajitas', emoji:'🌮',
+    img:'https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg',
+    desc:'Build-your-own with tortillas, chicken, peppers, cheese.',
+    kcal:780, protein:55, prep:'20 min', serves:2,
+    ingredients:['chicken breast fillets 1kg','3 bell peppers','1 onion 1kg bag','1 pack tortilla wraps (8)','mature cheddar cheese 400g','full-fat greek yogurt 500g','olive oil 500ml'],
+    instructions:['Slice chicken, peppers and onion.','Fry chicken in oil 4 mins.','Add peppers, onion, fajita seasoning, 4–5 mins.','Warm tortillas.','Everyone builds own with filling, cheese, yogurt.'] },
+  { id:'d17', type:'dinner', title:'Homemade Burger & Chips', emoji:'🍔',
+    img:'https://www.themealdb.com/images/media/meals/urzj1d1587670726.jpg',
+    desc:'Rest day calorie-fest. Don\'t be shy with the cheese.',
+    kcal:920, protein:50, prep:'30 min', serves:1,
+    ingredients:['500g beef mince 10%','1 pack brioche burger buns (4)','mature cheddar cheese 400g','1kg baking potatoes','mayonnaise 500g','olive oil 500ml'],
+    instructions:['Cut potatoes into chips, par-boil 5 mins.','Roast at 220°C with oil and paprika 25 mins.','Shape mince into patty, season.','Pan smoking hot, cook 3 mins each side.','Cheese on, cover to melt.','Assemble in bun with sauce.'] },
+  { id:'d18', type:'dinner', title:'Lamb Kofta & Pitta', emoji:'🥙',
+    img:'https://www.themealdb.com/images/media/meals/1550441275.jpg',
+    desc:'Minted lamb kofta, warm pittas, tzatziki, salad.',
+    kcal:800, protein:50, prep:'30 min', serves:2,
+    ingredients:['500g lamb mince','1 pack tortilla wraps (8)','full-fat greek yogurt 500g','1 onion 1kg bag'],
+    instructions:['Mix lamb with onion, garlic, cumin, mint, salt.','Shape onto skewers.','Grill 8 mins turning.','Warm pittas.','Mix yogurt with cucumber and garlic for tzatziki.','Stuff pitta with kofta and tzatziki.'] },
+
+  // ===== SNACK (8) =====
+  { id:'s1', type:'snack', title:'Cottage Cheese & Crackers', emoji:'🧀',
+    img:'',
+    desc:'Full-fat cottage cheese, black pepper, crackers. 25g protein.',
+    kcal:350, protein:25, prep:'2 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g'],
+    instructions:['Spoon cottage cheese into bowl.','Season with black pepper.','Serve with crackers.'] },
+  { id:'s2', type:'snack', title:'Peanut Butter Rice Cakes', emoji:'🥜',
+    img:'',
+    desc:'3 rice cakes, PB, drizzle of honey. Fast calorie boost.',
+    kcal:380, protein:15, prep:'2 min', serves:1,
+    ingredients:['peanut butter 340g','honey 340g'],
+    instructions:['Spread 1 tbsp PB on each rice cake.','Drizzle a little honey.','Enjoy.'] },
+  { id:'s3', type:'snack', title:'Boiled Eggs & Cheese Cubes', emoji:'🥚',
+    img:'',
+    desc:'3 hard-boiled eggs, cheddar cubes, salt. Quick protein snack.',
+    kcal:320, protein:24, prep:'10 min', serves:1,
+    ingredients:['3 large eggs','mature cheddar cheese 400g'],
+    instructions:['Boil eggs 9 mins, cool in cold water.','Peel and halve.','Cube cheese.','Sprinkle salt.'] },
+  { id:'s4', type:'snack', title:'Greek Yogurt & Honey Pot', emoji:'🍯',
+    img:'',
+    desc:'Full-fat Greek yogurt, honey, chopped walnuts.',
+    kcal:400, protein:22, prep:'2 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g','honey 340g'],
+    instructions:['Fill bowl with yogurt.','Drizzle honey.','Top with nuts if you have them.'] },
+  { id:'s5', type:'snack', title:'Cheese Scone with Butter', emoji:'🧀',
+    img:'',
+    desc:'Homemade cheese scone, thick butter. Calorie dense.',
+    kcal:450, protein:14, prep:'25 min', serves:1,
+    ingredients:['mature cheddar cheese 400g','butter 250g','whole milk 2L'],
+    instructions:['Mix 225g flour, 50g butter, 100g grated cheese.','Add 150ml milk, form dough.','Bake 15 mins at 220°C.','Slice, butter thick.'] },
+  { id:'s6', type:'snack', title:'Homemade Protein Flapjack', emoji:'🌾',
+    img:'',
+    desc:'Oats, honey, butter, whey — baked. Take to gym as pre-workout.',
+    kcal:420, protein:20, prep:'25 min', serves:8,
+    ingredients:['rolled oats 1kg','honey 340g','butter 250g'],
+    instructions:['Melt 150g butter, 3 tbsp honey.','Stir in 250g oats and 1 scoop whey.','Press into lined tin.','Bake 20 mins at 180°C.','Cool, cut into bars.'] },
+  { id:'s7', type:'snack', title:'Beef Jerky & Babybel', emoji:'🥩',
+    img:'',
+    desc:'Lean beef jerky + 2 Babybel. Perfect gym bag snack.',
+    kcal:300, protein:28, prep:'0 min', serves:1,
+    ingredients:['mature cheddar cheese 400g'],
+    instructions:['Open jerky packet.','Unwrap 2 Babybel.','Snack.'] },
+  { id:'s8', type:'snack', title:'Trail Mix', emoji:'🥜',
+    img:'',
+    desc:'70g almonds, cashews, seeds, dark choc. Easy calories.',
+    kcal:480, protein:14, prep:'0 min', serves:1,
+    ingredients:[],
+    instructions:['Combine almonds, cashews, seeds, dark chocolate.','Portion into 70g servings.','Store in zip bag.'] },
+
+  // ===== SMOOTHIES (7) - fruit allowed =====
+  { id:'sm1', type:'smoothie', title:'Classic Mass Gainer Shake', emoji:'🥤',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Whole milk, oats, banana, PB, whey, honey. 850 kcal of pure fuel.',
+    kcal:850, protein:55, prep:'5 min', serves:1,
+    ingredients:['whole milk 2L','rolled oats 1kg','peanut butter 340g','honey 340g','bananas per kg'],
+    instructions:['Add 400ml milk to blender.','Add 40g oats, 1 banana, 2 tbsp PB.','1 scoop whey, 1 tbsp honey.','Handful ice, blend 45–60s.','Thick? Add milk. Thin? Add oats.'] },
+  { id:'sm2', type:'smoothie', title:'Berry Protein Smoothie', emoji:'🫐',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Greek yogurt, frozen berries, milk, whey, oats.',
+    kcal:550, protein:45, prep:'3 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g','whole milk 2L','rolled oats 1kg'],
+    instructions:['Frozen berries + 200g yogurt + 200ml milk.','1 scoop whey + 30g oats.','Blend until smooth.'] },
+  { id:'sm3', type:'smoothie', title:'Chocolate Peanut Butter Smoothie', emoji:'🍫',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Milk, banana, cocoa, PB, whey. Tastes like a milkshake.',
+    kcal:720, protein:50, prep:'3 min', serves:1,
+    ingredients:['whole milk 2L','peanut butter 340g','bananas per kg'],
+    instructions:['400ml milk + 1 banana + 2 tbsp PB.','1 tbsp cocoa + 1 scoop chocolate whey.','Ice, blend.'] },
+  { id:'sm4', type:'smoothie', title:'Green Power Smoothie', emoji:'🥬',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Spinach, banana, Greek yogurt, milk, whey.',
+    kcal:600, protein:45, prep:'3 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g','whole milk 2L','peanut butter 340g','bananas per kg'],
+    instructions:['Handful spinach + 1 banana + 200g yogurt.','200ml milk + 1 scoop whey.','2 tbsp almond/PB butter.','Blend until smooth.'] },
+  { id:'sm5', type:'smoothie', title:'Strawberry Cheesecake Smoothie', emoji:'🍓',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Cottage cheese, frozen strawberries, milk, whey.',
+    kcal:620, protein:50, prep:'3 min', serves:1,
+    ingredients:['full-fat greek yogurt 500g','whole milk 2L'],
+    instructions:['200g cottage cheese + frozen strawberries + 250ml milk.','1 scoop vanilla whey.','1 crushed digestive.','Blend.'] },
+  { id:'sm6', type:'smoothie', title:'Tropical Recovery Smoothie', emoji:'🥭',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Mango, pineapple, banana, coconut milk, whey.',
+    kcal:580, protein:45, prep:'3 min', serves:1,
+    ingredients:['1 tin coconut milk 400ml','full-fat greek yogurt 500g','bananas per kg'],
+    instructions:['Mango + pineapple + banana.','150ml coconut milk + 150g yogurt.','1 scoop whey.','Blend.'] },
+  { id:'sm7', type:'smoothie', title:'Coffee Mocha Protein Shake', emoji:'☕',
+    img:'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+    desc:'Cold coffee, milk, banana, chocolate whey, oats.',
+    kcal:500, protein:45, prep:'3 min', serves:1,
+    ingredients:['whole milk 2L','rolled oats 1kg','bananas per kg'],
+    instructions:['200ml cold coffee + 200ml milk.','1 banana + 30g oats.','1 scoop chocolate whey.','Ice, blend.'] }
+];
+
+// ========== SUPERMARKET PRICES (Boston, Lincs: Tesco, Asda, Aldi, Lidl) ==========
+// Key format: "ingredient search term" → price object. Match by substring (lowercase).
+const priceData = {
+  'chicken breast fillets 1kg':      { tesco:7.00, asda:6.98, aldi:6.49, lidl:6.49 },
+  'lean beef mince 5%':              { tesco:5.19, asda:5.19, aldi:4.59, lidl:4.59 },
+  '500g beef mince 10%':             { tesco:3.75, asda:3.75, aldi:3.09, lidl:3.09 },
+  'sirloin steak 225g':              { tesco:6.50, asda:6.50, aldi:5.49, lidl:5.49 },
+  'ribeye steak 225g':               { tesco:7.50, asda:6.84, aldi:6.29, lidl:6.29 },
+  'lamb mince':                      { tesco:6.75, asda:6.97, aldi:5.49, lidl:5.49 },
+  'pork sausages':                   { tesco:1.85, asda:1.85, aldi:1.55, lidl:1.55 },
+  'bacon':                           { tesco:2.50, asda:2.50, aldi:2.19, lidl:2.19 },
+  'large eggs':                      { tesco:3.25, asda:3.25, aldi:2.89, lidl:2.89 },
+  'whole milk 2l':                   { tesco:1.50, asda:1.50, aldi:1.45, lidl:1.45 },
+  'greek yogurt 500g':               { tesco:1.30, asda:1.30, aldi:1.15, lidl:1.15 },
+  'cheddar cheese 400g':             { tesco:3.65, asda:3.65, aldi:3.19, lidl:3.19 },
+  'butter 250g':                     { tesco:2.35, asda:2.35, aldi:2.09, lidl:2.09 },
+  'rolled oats 1kg':                 { tesco:1.25, asda:1.25, aldi:1.09, lidl:1.09 },
+  'basmati rice 1kg':                { tesco:2.40, asda:2.40, aldi:1.99, lidl:1.99 },
+  'spaghetti':                       { tesco:0.75, asda:0.75, aldi:0.65, lidl:0.65 },
+  'sourdough bread':                 { tesco:1.40, asda:1.40, aldi:1.15, lidl:1.15 },
+  'tortilla wraps':                  { tesco:1.20, asda:1.20, aldi:0.99, lidl:0.99 },
+  'brioche burger buns':             { tesco:1.65, asda:1.65, aldi:1.39, lidl:1.39 },
+  'baking potatoes':                 { tesco:0.90, asda:0.90, aldi:0.79, lidl:0.79 },
+  'sweet potatoes':                  { tesco:1.30, asda:1.30, aldi:1.10, lidl:1.10 },
+  'broccoli':                        { tesco:0.69, asda:0.69, aldi:0.55, lidl:0.55 },
+  'onion':                           { tesco:0.95, asda:0.95, aldi:0.85, lidl:0.85 },
+  'bell peppers':                    { tesco:1.60, asda:1.60, aldi:1.35, lidl:1.35 },
+  'carrot':                          { tesco:0.69, asda:0.69, aldi:0.55, lidl:0.55 },
+  'bananas':                         { tesco:0.90, asda:0.90, aldi:0.74, lidl:0.74 },
+  'peanut butter':                   { tesco:1.85, asda:1.85, aldi:1.59, lidl:1.59 },
+  'honey':                           { tesco:2.35, asda:2.35, aldi:1.99, lidl:1.99 },
+  'granola':                         { tesco:2.25, asda:2.25, aldi:1.85, lidl:1.85 },
+  'baked beans':                     { tesco:0.40, asda:0.40, aldi:0.34, lidl:0.34 },
+  'chopped tomatoes':                { tesco:0.55, asda:0.55, aldi:0.45, lidl:0.45 },
+  'kidney beans':                    { tesco:0.60, asda:0.60, aldi:0.49, lidl:0.49 },
+  'coconut milk':                    { tesco:1.20, asda:1.20, aldi:0.99, lidl:0.99 },
+  'pesto':                           { tesco:1.95, asda:1.95, aldi:1.49, lidl:1.49 },
+  'mayonnaise':                      { tesco:1.75, asda:1.75, aldi:1.45, lidl:1.45 },
+  'tomato puree':                    { tesco:0.95, asda:0.95, aldi:0.79, lidl:0.79 },
+  'olive oil':                       { tesco:3.90, asda:3.90, aldi:3.49, lidl:3.49 },
+  'naan':                            { tesco:1.25, asda:1.25, aldi:1.00, lidl:1.00 }
+};
+
+// Lookup price for an ingredient name (fuzzy match)
+function getPrice(ingredientName) {
+  const lower = ingredientName.toLowerCase();
+  for (const [key, prices] of Object.entries(priceData)) {
+    if (lower.includes(key) || key.split(' ').every(w => lower.includes(w))) {
+      return prices;
+    }
+  }
+  // Try partial match
+  for (const [key, prices] of Object.entries(priceData)) {
+    const keyWords = key.split(' ');
+    for (const word of keyWords) {
+      if (word.length > 3 && lower.includes(word)) {
+        return prices;
+      }
+    }
+  }
+  return null;
+}
+
+// ========== MOTIVATIONAL QUOTES ==========
+const quotes = [
+  { t: "The only bad workout is the one you didn't do.", a: "Anonymous" },
+  { t: "Eat. Train. Sleep. Repeat.", a: "Bulking Rule #1" },
+  { t: "Skinny isn't built. Muscle is.", a: "Anonymous" },
+  { t: "You don't have to be great to start, but you have to start to be great.", a: "Zig Ziglar" },
+  { t: "Your body can stand almost anything. It's your mind you have to convince.", a: "Anonymous" },
+  { t: "Muscles aren't built in the gym. They're built at the dinner table.", a: "Bodybuilding truth" },
+  { t: "If it doesn't challenge you, it won't change you.", a: "Fred DeVito" },
+  { t: "The last three reps are what make the muscle grow.", a: "Arnold Schwarzenegger" },
+  { t: "Hard work beats talent when talent doesn't work hard.", a: "Tim Notke" },
+  { t: "Food is fuel. You're not just feeding yourself — you're feeding your goals.", a: "Anonymous" },
+  { t: "Consistency beats intensity every single time.", a: "Anonymous" },
+  { t: "Progress, not perfection.", a: "Anonymous" },
+  { t: "Strong people are harder to kill and more useful in general.", a: "Mark Rippetoe" },
+  { t: "You will never regret a workout.", a: "Anonymous" },
+  { t: "Rest is not idleness. Rest is where the gains happen.", a: "Anonymous" }
+];
+</script>
+<script>
+// ========== STATE ==========
+let currentDay = 0;
+let currentFilter = 'all';
+let displayedRecipes = [];
+let timerInterval = null;
+let timerEndTime = null;
+let currentVideoIdx = 0;
+let currentVideoExercise = null;
+let videoLoadTimer = null;
+
+// Settings defaults
+const defaultSettings = {
+  targetKcal: 2800,
+  targetProtein: 160,
+  targetCarbs: 350,
+  targetFats: 90,
+  targetWater: 3000,
+  preferredStore: 'average'
+};
+
+function getSettings() {
+  return { ...defaultSettings, ...(DB.get('settings') || {}) };
+}
+
+function todayKey() {
+  return new Date().toISOString().split('T')[0];
+}
+
+// ========== TOAST SYSTEM ==========
+function showToast(msg, type='default', duration=3000) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastOut .3s forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+// ========== WEATHER (Open-Meteo, Boston UK) ==========
+async function loadWeather() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=52.9788&longitude=-0.0261&current=temperature_2m,weather_code&timezone=Europe/London';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Weather fetch failed');
+    const data = await res.json();
+    const temp = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    const emoji = weatherEmoji(code);
+    const el = document.getElementById('hero-weather');
+    el.innerHTML = `<span>${emoji}</span> <span>Boston: <strong>${temp}°C</strong></span>`;
+    el.style.display = 'inline-flex';
+  } catch (e) { /* Silent fail */ }
+}
+function weatherEmoji(code) {
+  if (code === 0) return '☀️';
+  if (code <= 3) return '⛅';
+  if (code <= 48) return '🌫';
+  if (code <= 67) return '🌧';
+  if (code <= 77) return '❄️';
+  if (code <= 82) return '🌦';
+  return '⛈';
+}
+
+// ========== DASHBOARD ==========
+function renderDashboard() {
+  const s = getSettings();
+  const today = todayKey();
+  const dayLog = DB.get('day_'+today) || { meals: [], water: 0, trained: false };
+
+  const totalKcal = dayLog.meals.reduce((sum, m) => sum + (m.kcal||0), 0);
+  const totalProt = dayLog.meals.reduce((sum, m) => sum + (m.protein||0), 0);
+  const kcalPct = Math.min(100, (totalKcal / s.targetKcal) * 100);
+  const protPct = Math.min(100, (totalProt / s.targetProtein) * 100);
+  const waterPct = Math.min(100, (dayLog.water / s.targetWater) * 100);
+
+  let kcalClass = 'danger';
+  if (kcalPct >= 95) kcalClass = 'success';
+  else if (kcalPct >= 70) kcalClass = '';
+  else if (kcalPct >= 40) kcalClass = 'warning';
+
+  const streak = calcStreak();
+
+  document.getElementById('dashboard').innerHTML = `
+    <div class="db-card ${kcalClass} db-card-tap" onclick="showTab('meals')">
+      <div class="dc-lbl">Today's Calories</div>
+      <div class="dc-val">${totalKcal}<span style="font-size:14px;color:var(--muted);margin-left:4px">/ ${s.targetKcal}</span></div>
+      <div class="db-progress"><div class="db-progress-fill" style="width:${kcalPct}%"></div></div>
+      <div class="dc-sub">${s.targetKcal - totalKcal > 0 ? (s.targetKcal - totalKcal) + ' to go' : 'Target hit ✓'}</div>
+    </div>
+    <div class="db-card db-card-tap" onclick="showTab('meals')">
+      <div class="dc-lbl">Protein</div>
+      <div class="dc-val">${totalProt}<span style="font-size:14px;color:var(--muted);margin-left:4px">/ ${s.targetProtein}g</span></div>
+      <div class="db-progress"><div class="db-progress-fill" style="width:${protPct}%"></div></div>
+      <div class="dc-sub">${s.targetProtein - totalProt > 0 ? (s.targetProtein - totalProt) + 'g to go' : 'Target hit ✓'}</div>
+    </div>
+    <div class="db-card db-card-tap" onclick="addWater(250)">
+      <div class="dc-lbl">Water (tap +250ml)</div>
+      <div class="dc-val">${dayLog.water}<span style="font-size:14px;color:var(--muted);margin-left:4px">/ ${s.targetWater}ml</span></div>
+      <div class="db-progress"><div class="db-progress-fill" style="width:${waterPct}%"></div></div>
+      <div class="dc-sub">💧 Tap to add 250ml</div>
+    </div>
+    <div class="db-card">
+      <div class="dc-lbl">Streak 🔥</div>
+      <div class="dc-val">${streak}<span style="font-size:14px;color:var(--muted);margin-left:4px">days</span></div>
+      <div class="db-progress"><div class="db-progress-fill" style="width:${Math.min(100, streak*14)}%"></div></div>
+      <div class="dc-sub">${streak > 0 ? 'Keep going!' : 'Log a session to start'}</div>
+    </div>
+  `;
+
+  // Nudge banner logic
+  const hour = new Date().getHours();
+  const nudge = document.getElementById('nudge-banner');
+  if (hour >= 14 && hour < 21 && kcalPct < 50 && !dayLog.nudgedToday) {
+    nudge.innerHTML = `⚠️ <span><strong>Behind on calories today.</strong> You've only hit ${Math.round(kcalPct)}% of your target. Try a mass shake (850 kcal) to catch up fast.</span>`;
+    nudge.classList.add('visible');
+  } else {
+    nudge.classList.remove('visible');
+  }
+}
+
+function addWater(ml) {
+  const today = todayKey();
+  const log = DB.get('day_'+today) || { meals: [], water: 0, trained: false };
+  log.water = (log.water || 0) + ml;
+  DB.set('day_'+today, log);
+  renderDashboard();
+  showToast(`+${ml}ml water · ${log.water}ml today`, 'success', 1800);
+}
+
+// ========== STREAK ==========
+function calcStreak() {
+  let streak = 0;
+  const date = new Date();
+  for (let i = 0; i < 365; i++) {
+    const key = date.toISOString().split('T')[0];
+    const log = DB.get('day_'+key);
+    if (log?.trained) {
+      streak++;
+    } else if (i > 0) {
+      break; // Today not trained is OK, but a gap breaks streak
+    }
+    date.setDate(date.getDate() - 1);
+  }
+  return streak;
+}
+
+// ========== TAB SWITCHING ==========
+function showTab(name) {
+  document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('visible'));
+  document.getElementById('tab-'+name).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Refresh per-tab
+  if (name === 'shopping') renderShopping();
+  if (name === 'progress') renderProgress();
+  if (name === 'tools') renderJournal();
+  if (name === 'meals') renderRecipes();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+
+// ========== WORKOUT TAB ==========
+function renderWeekStrip() {
+  const today = new Date().getDay(); // 0=Sun, 1=Mon...5=Fri
+  const todayIdx = today === 0 ? 6 : today - 1;
+  const dayLabels = ['Mon','Tue','Wed','Thu','Fri'];
+  const focuses = ['Chest & Triceps','Back & Biceps','Rest Day','Shoulders & Core','Legs & Glutes'];
+
+  document.getElementById('week-strip').innerHTML = days.map((d,i) => {
+    const loggedToday = (todayIdx === i) && isTrainedToday(i);
+    return `<div class="ws-day ${i === currentDay ? 'active' : ''} ${loggedToday ? 'completed' : ''}" data-day="${i}">
+      <div class="wd-name">${dayLabels[i]}</div>
+      <div class="wd-focus">${focuses[i]}</div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.ws-day').forEach(el => {
+    el.addEventListener('click', () => { currentDay = parseInt(el.dataset.day); renderWeekStrip(); renderDays(); });
+  });
+}
+
+function isTrainedToday(dayIdx) {
+  const log = DB.get('day_'+todayKey());
+  return log?.trained && log?.dayIdx === dayIdx;
+}
+
+function renderDays() {
+  const container = document.getElementById('days-container');
+  const d = days[currentDay];
+
+  if (d.isRest) {
+    container.innerHTML = `
+      <div class="day-section visible">
+        <div class="day-heading">
+          <div class="dh-number">${d.num}</div>
+          <div class="dh-info">
+            <div class="dh-day">${d.name}</div>
+            <div class="dh-focus">${d.focus}</div>
+          </div>
+          <div class="dh-duration">${d.duration}</div>
+        </div>
+        <div class="rest-section">
+          <div class="rest-big">GROW</div>
+          <p class="rest-body">${d.restNote}</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const logs = DB.get('workoutLogs_'+todayKey()) || {};
+
+  container.innerHTML = `
+    <div class="day-section visible">
+      <div class="day-heading">
+        <div class="dh-number">${d.num}</div>
+        <div class="dh-info">
+          <div class="dh-day">${d.name}</div>
+          <div class="dh-focus">${d.focus}</div>
+        </div>
+        <div class="dh-duration">${d.duration}</div>
+      </div>
+      <div class="warmup-bar">🔥 <strong>Warm-up:</strong> ${d.warmup}</div>
+      <div class="exercises-grid">
+        ${d.exercises.map(key => {
+          const e = exerciseData[key];
+          const logged = logs[key]?.sets?.length > 0;
+          return `<button class="ex-card ${logged ? 'logged' : ''}" onclick="openExerciseModal('${key}')">
+            <img class="ex-img" src="${e.img}" alt="${e.name}" loading="lazy" onerror="this.style.display='none'">
+            <div class="ex-content">
+              <div class="ex-top">
+                <div class="ex-name">${e.name}</div>
+                <div class="ex-badge"><div class="ex-sets">${e.sets}</div><div class="ex-rest">${e.rest}</div></div>
+              </div>
+              <div class="ex-tip">${e.summary}</div>
+              <div class="ex-muscles"><span class="muscle-tag">${e.muscles.primary}</span></div>
+              <div class="click-hint">→ Tap for video + log sets</div>
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
+      ${d.swim ? renderSwim(d.swim) : ''}
+      <div class="coach-tip">
+        <div class="ct-label">🧠 Coach tip — ${d.name}</div>
+        <div class="ct-text">${d.tip}</div>
+      </div>
+      <div style="margin-top:20px;text-align:center">
+        <button class="btn btn-primary" onclick="markDayTrained(${currentDay})">✓ Mark ${d.name} session complete</button>
+      </div>
+    </div>`;
+}
+
+function renderSwim(s) {
+  return `<div class="swim-bonus">
+    <div class="swim-header">
+      <div class="swim-icon">🏊</div>
+      <div class="swim-title">${s.title}</div>
+      <div class="swim-subtitle">${s.subtitle}</div>
+    </div>
+    <div class="swim-body">
+      <div class="swim-laps">${s.laps.map(l => `<div class="swim-lap"><div class="sl-num">${l.n}</div><div class="sl-label">${l.label}</div></div>`).join('')}</div>
+      <div class="swim-tip">${s.tip}</div>
+    </div>
+  </div>`;
+}
+
+function markDayTrained(dayIdx) {
+  const today = todayKey();
+  const log = DB.get('day_'+today) || { meals:[], water:0, trained:false };
+  log.trained = true;
+  log.dayIdx = dayIdx;
+  DB.set('day_'+today, log);
+  showToast('🔥 Session logged! Streak +1', 'success');
+  renderDashboard();
+  renderWeekStrip();
+}
+
+// ========== EXERCISE MODAL WITH VIDEO FALLBACK ==========
+function openExerciseModal(key) {
+  currentVideoExercise = key;
+  currentVideoIdx = 0;
+  const e = exerciseData[key];
+  const modal = document.getElementById('modal-content');
+  const logs = DB.get('workoutLogs_'+todayKey()) || {};
+  const prevLogs = getLastLogForExercise(key);
+
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video" id="modal-video-wrap">
+      <iframe id="yt-player" src="" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe>
+      <div class="video-fallback hidden" id="video-fallback">
+        <p>⚠️ Video unavailable — try another source:</p>
+        <div id="fallback-links"></div>
+      </div>
+    </div>
+    <div class="video-sources">
+      <span class="video-sources-label">Videos:</span>
+      ${e.videos.map((v,i) => `<button class="vs-btn ${i===0?'active':''}" onclick="loadVideo(${i})">#${i+1} ${v.source}</button>`).join('')}
+      <a class="vs-btn external" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name+' form')}" target="_blank" rel="noopener">🔗 YouTube search</a>
+    </div>
+    <div class="modal-body">
+      <h2>${e.name}</h2>
+      <div class="mb-sub">${e.sets} · ${e.rest}</div>
+      <p>${e.description}</p>
+
+      ${prevLogs ? `<div class="prev-best">💪 Last time: <strong>${prevLogs.sets.map(s=>`${s.weight}kg × ${s.reps}`).join(' · ')}</strong> (${prevLogs.date})</div>` : ''}
+
+      <div class="log-form">
+        <div class="log-form-title">📝 Log your sets</div>
+        <div class="set-rows" id="set-rows-${key}">
+          ${(logs[key]?.sets || [{weight:'',reps:''},{weight:'',reps:''},{weight:'',reps:''}]).map((set,i) =>
+            `<div class="set-row">
+              <div class="set-num">#${i+1}</div>
+              <input type="number" placeholder="Weight (kg)" value="${set.weight||''}" data-idx="${i}" data-field="weight" step="0.5">
+              <input type="number" placeholder="Reps" value="${set.reps||''}" data-idx="${i}" data-field="reps">
+              <button class="del-set" onclick="removeSet('${key}',${i})">✕</button>
+            </div>`
+          ).join('')}
+        </div>
+        <div class="log-form-actions">
+          <button class="btn btn-secondary" onclick="addSet('${key}')">+ Add set</button>
+          <button class="btn btn-primary" onclick="saveExerciseLog('${key}')">💾 Save sets</button>
+          <button class="btn btn-secondary" onclick="startTimer(${e.restSec})">⏱ Start ${e.restSec}s rest</button>
+        </div>
+      </div>
+
+      <h4>🎯 Muscles Worked</h4>
+      <div class="muscle-grid">
+        <div class="muscle-grid-item"><div class="mgi-label">Primary</div><div class="mgi-value">${e.muscles.primary}</div></div>
+        <div class="muscle-grid-item"><div class="mgi-label">Secondary</div><div class="mgi-value">${e.muscles.secondary}</div></div>
+        <div class="muscle-grid-item"><div class="mgi-label">Stabilizers</div><div class="mgi-value">${e.muscles.stabilizers}</div></div>
+      </div>
+
+      <h4>📋 How To Perform</h4>
+      <ol class="modal-steps">${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+
+      <h4>⚠️ Common Mistakes</h4>
+      <ul class="mistakes-list">${e.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul>
+    </div>`;
+
+  loadVideo(0);
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// Load a specific video index, with graceful fallback on iframe load failure
+function loadVideo(idx) {
+  const e = exerciseData[currentVideoExercise];
+  if (!e || !e.videos[idx]) return;
+  currentVideoIdx = idx;
+  const v = e.videos[idx];
+  const iframe = document.getElementById('yt-player');
+  const fallback = document.getElementById('video-fallback');
+
+  // Update active button
+  document.querySelectorAll('.vs-btn').forEach((btn,i) => {
+    if (i < e.videos.length) btn.classList.toggle('active', i === idx);
+  });
+
+  // Clear any previous fallback timer
+  if (videoLoadTimer) clearTimeout(videoLoadTimer);
+
+  // Set new source
+  fallback.classList.add('hidden');
+  iframe.style.display = 'block';
+  iframe.src = `https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1`;
+
+  // If video hasn't responded in 5s, assume broken and show fallback
+  videoLoadTimer = setTimeout(() => {
+    // Can't reliably detect YouTube iframe failures cross-origin, so we show external links
+    // This is a defensive fallback that doesn't auto-fire (iframe will work most of the time)
+  }, 5000);
+}
+
+// Try next video if current fails (called manually from "try another" button)
+function showVideoFallback() {
+  const e = exerciseData[currentVideoExercise];
+  const fallback = document.getElementById('video-fallback');
+  const linksEl = document.getElementById('fallback-links');
+  const iframe = document.getElementById('yt-player');
+  iframe.style.display = 'none';
+  fallback.classList.remove('hidden');
+  linksEl.innerHTML = e.videos.map(v => `<a class="vs-btn external" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶ ${v.source}</a>`).join(' ') +
+    ` <a class="vs-btn external" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name+' form')}" target="_blank" rel="noopener">🔗 Search YouTube</a>`;
+}
+
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+  const iframe = document.getElementById('yt-player');
+  if (iframe) iframe.src = '';
+  if (videoLoadTimer) clearTimeout(videoLoadTimer);
+  currentVideoExercise = null;
+}
+
+// Click outside modal closes it
+document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-backdrop') closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ========== SET LOGGING ==========
+function addSet(key) {
+  const rows = document.getElementById('set-rows-'+key);
+  const idx = rows.children.length;
+  const div = document.createElement('div');
+  div.className = 'set-row';
+  div.innerHTML = `
+    <div class="set-num">#${idx+1}</div>
+    <input type="number" placeholder="Weight (kg)" data-idx="${idx}" data-field="weight" step="0.5">
+    <input type="number" placeholder="Reps" data-idx="${idx}" data-field="reps">
+    <button class="del-set" onclick="removeSet('${key}',${idx})">✕</button>`;
+  rows.appendChild(div);
+}
+
+function removeSet(key, idx) {
+  const rows = document.getElementById('set-rows-'+key);
+  if (rows.children[idx]) rows.children[idx].remove();
+  // Renumber
+  Array.from(rows.children).forEach((row,i) => {
+    row.querySelector('.set-num').textContent = '#'+(i+1);
+    row.querySelector('.del-set').setAttribute('onclick', `removeSet('${key}',${i})`);
+    row.querySelectorAll('input').forEach(inp => inp.dataset.idx = i);
+  });
+}
+
+function saveExerciseLog(key) {
+  const rows = document.getElementById('set-rows-'+key);
+  const sets = [];
+  Array.from(rows.children).forEach(row => {
+    const weight = parseFloat(row.querySelector('[data-field="weight"]').value);
+    const reps = parseInt(row.querySelector('[data-field="reps"]').value);
+    if (!isNaN(weight) && !isNaN(reps)) sets.push({ weight, reps });
+  });
+
+  if (sets.length === 0) {
+    showToast('Enter at least one set with weight and reps', 'warning');
+    return;
+  }
+
+  const today = todayKey();
+  const logs = DB.get('workoutLogs_'+today) || {};
+  const prevBest = getPrevBest(key);
+  logs[key] = { sets, date: today, exercise: exerciseData[key].name };
+  DB.set('workoutLogs_'+today, logs);
+
+  // Check for PR
+  const topSet = sets.reduce((best, s) => (s.weight * s.reps) > (best.weight * best.reps) ? s : best);
+  const isNewPR = !prevBest || (topSet.weight > prevBest.weight) || (topSet.weight === prevBest.weight && topSet.reps > prevBest.reps);
+
+  if (isNewPR) {
+    updatePR(key, topSet);
+    showToast(`🏆 NEW PR! ${topSet.weight}kg × ${topSet.reps} reps on ${exerciseData[key].name}`, 'pr', 5000);
+  } else {
+    showToast(`✓ Saved ${sets.length} sets of ${exerciseData[key].name}`, 'success');
+  }
+
+  renderDays();
+  renderDashboard();
+}
+
+function getLastLogForExercise(key) {
+  const keys = DB.allKeys().filter(k => k.startsWith(DB.ns+'workoutLogs_')).sort().reverse();
+  for (const k of keys) {
+    const log = JSON.parse(localStorage.getItem(k));
+    if (log[key]?.sets?.length > 0) {
+      return { sets: log[key].sets, date: k.replace(DB.ns+'workoutLogs_','') };
+    }
+  }
+  return null;
+}
+
+function getPrevBest(key) {
+  const prs = DB.get('prs') || {};
+  return prs[key] || null;
+}
+
+function updatePR(key, topSet) {
+  const prs = DB.get('prs') || {};
+  prs[key] = { ...topSet, date: todayKey() };
+  DB.set('prs', prs);
+}
+
+// ========== REST TIMER ==========
+function startTimer(seconds) {
+  stopTimer();
+  timerEndTime = Date.now() + seconds * 1000;
+  document.getElementById('timer-overlay').classList.add('active');
+  tickTimer();
+  timerInterval = setInterval(tickTimer, 200);
+}
+function startCustomTimer() {
+  const val = parseInt(document.getElementById('custom-timer').value);
+  if (val > 0 && val < 600) startTimer(val);
+}
+function tickTimer() {
+  const left = Math.max(0, Math.round((timerEndTime - Date.now()) / 1000));
+  const m = Math.floor(left/60);
+  const s = left % 60;
+  document.getElementById('to-time').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  if (left <= 0) {
+    stopTimer();
+    showToast('⏰ Rest complete — next set!', 'warning', 4000);
+    if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
+    try {
+      // Short beep using AudioContext
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880; g.gain.value = 0.1;
+      o.start(); o.stop(ctx.currentTime + 0.4);
+    } catch(e){}
+  }
+}
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('timer-overlay').classList.remove('active');
+}
+</script>
+<script>
+// ========== RECIPES ==========
+function getFilteredPool() {
+  if (currentFilter === 'all') return [...mealData];
+  return mealData.filter(m => m.type === currentFilter);
+}
+
+function renderRecipes() {
+  if (displayedRecipes.length === 0) {
+    displayedRecipes = pickRandom(mealData, 6);
+  }
+  const grid = document.getElementById('recipes-grid');
+  grid.innerHTML = displayedRecipes.map(m => {
+    const label = m.type === 'breakfast' ? '🌅 Breakfast' : m.type === 'lunch' ? '🥙 Lunch' : m.type === 'dinner' ? '🍽 Dinner' : m.type === 'snack' ? '🥜 Snack' : '🥤 Smoothie';
+    return `<button class="recipe-card" onclick="openRecipeModal('${m.id}')">
+      <div class="recipe-img-wrap">
+        ${m.img ?
+          `<img class="recipe-img" src="${m.img}" alt="${m.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="recipe-img-fallback" style="display:none">${m.emoji||'🍽️'}</div>` :
+          `<div class="recipe-img-fallback">${m.emoji||'🍽️'}</div>`
+        }
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-type-tag">${label}</div>
+        <div class="recipe-title">${m.title}</div>
+        <div class="recipe-desc">${m.desc}</div>
+        <div class="recipe-stats">
+          <span><strong>${m.kcal}</strong> kcal</span>
+          <span><strong>${m.protein}g</strong> protein</span>
+          <span><strong>${m.prep}</strong></span>
+        </div>
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function pickRandom(pool, n) {
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, Math.min(n, shuffled.length));
+}
+
+function filterMeals(type) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === type));
+  const n = type === 'all' ? 6 : 3;
+  displayedRecipes = pickRandom(getFilteredPool(), n);
+  renderRecipes();
+}
+
+function randomizeMeals() {
+  const n = currentFilter === 'all' ? 6 : 3;
+  displayedRecipes = pickRandom(getFilteredPool(), n);
+  renderRecipes();
+  showToast('🎲 New recipes loaded', 'default', 1500);
+}
+
+document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => filterMeals(b.dataset.filter)));
+document.getElementById('randomize-btn').addEventListener('click', randomizeMeals);
+
+// ========== RECIPE MODAL ==========
+function openRecipeModal(id) {
+  const m = mealData.find(x => x.id === id);
+  if (!m) return;
+  const modal = document.getElementById('modal-content');
+  const label = m.type === 'breakfast' ? '🌅 Breakfast' : m.type === 'lunch' ? '🥙 Lunch' : m.type === 'dinner' ? '🍽 Dinner' : m.type === 'snack' ? '🥜 Snack' : '🥤 Smoothie';
+  const shoppingList = DB.get('shopping') || [];
+  const shoppingNames = shoppingList.map(s => s.name);
+
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video" style="aspect-ratio:4/3">
+      ${m.img ?
+        `<img src="${m.img}" alt="${m.title}" onerror="this.outerHTML='<div class=\\'recipe-img-fallback\\' style=\\'width:100%;height:100%;font-size:100px\\'>${m.emoji||'🍽'}</div>'">` :
+        `<div class="recipe-img-fallback" style="width:100%;height:100%;font-size:100px">${m.emoji||'🍽'}</div>`
+      }
+    </div>
+    <div class="recipe-modal-body">
+      <div class="recipe-type-tag">${label}</div>
+      <h2>${m.title}</h2>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6">${m.desc}</p>
+      <div class="recipe-stats-row">
+        <div class="rs-item"><div class="rs-num">${m.kcal}</div><div class="rs-label">Calories</div></div>
+        <div class="rs-item"><div class="rs-num">${m.protein}g</div><div class="rs-label">Protein</div></div>
+        <div class="rs-item"><div class="rs-num">${m.prep}</div><div class="rs-label">Prep</div></div>
+        <div class="rs-item"><div class="rs-num">${m.serves}</div><div class="rs-label">Serves</div></div>
+      </div>
+
+      <div class="recipe-action-row">
+        <button class="add-all-btn" onclick="addAllToShopping('${m.id}')">➕ Add all to shopping list</button>
+        <button class="log-meal-btn" onclick="logMeal('${m.id}')">🍽 Log as eaten today</button>
+      </div>
+
+      <h4>🛒 Ingredients (tap to add)</h4>
+      <ul class="ingredient-list" id="ing-list-${m.id}">
+        ${m.ingredients.map((ing, i) => {
+          const added = shoppingNames.includes(ing);
+          return `<li class="${added?'added':''}" onclick="toggleIngredient('${m.id}', ${i})" data-ing="${ing}">${ing}</li>`;
+        }).join('')}
+      </ul>
+
+      <h4>👨‍🍳 Instructions</h4>
+      <ol class="instruction-list">${m.instructions.map(i=>`<li>${i}</li>`).join('')}</ol>
+    </div>`;
+
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function toggleIngredient(mealId, idx) {
+  const m = mealData.find(x => x.id === mealId);
+  if (!m || !m.ingredients[idx]) return;
+  const ing = m.ingredients[idx];
+  const list = DB.get('shopping') || [];
+  const existingIdx = list.findIndex(x => x.name === ing);
+
+  if (existingIdx >= 0) {
+    list.splice(existingIdx, 1);
+  } else {
+    list.push({ name: ing, checked: false, qty: 1, addedAt: Date.now() });
+  }
+  DB.set('shopping', list);
+
+  // Update UI
+  const li = document.querySelector(`#ing-list-${mealId} li[data-ing="${ing}"]`);
+  if (li) li.classList.toggle('added');
+  renderShopping();
+}
+
+function addAllToShopping(mealId) {
+  const m = mealData.find(x => x.id === mealId);
+  if (!m) return;
+  const list = DB.get('shopping') || [];
+  const existing = list.map(x => x.name);
+  let added = 0;
+  m.ingredients.forEach(ing => {
+    if (!existing.includes(ing)) {
+      list.push({ name: ing, checked: false, qty: 1, addedAt: Date.now() });
+      added++;
+    }
+  });
+  DB.set('shopping', list);
+  showToast(`➕ Added ${added} ingredient${added!==1?'s':''} to shopping list`, 'success');
+
+  // Update UI
+  document.querySelectorAll(`#ing-list-${mealId} li`).forEach(li => li.classList.add('added'));
+  renderShopping();
+}
+
+function logMeal(mealId) {
+  const m = mealData.find(x => x.id === mealId);
+  if (!m) return;
+  const today = todayKey();
+  const log = DB.get('day_'+today) || { meals: [], water: 0, trained: false };
+  log.meals.push({ mealId, title: m.title, kcal: m.kcal, protein: m.protein, time: Date.now() });
+  DB.set('day_'+today, log);
+  showToast(`✓ Logged ${m.title} · +${m.kcal} kcal · +${m.protein}g protein`, 'success');
+  renderDashboard();
+}
+
+// ========== DAILY PLANS ==========
+function renderDailyPlans() {
+  const plans = [
+    { day:'Monday', focus:'Chest & Triceps day', cal:'~2850 kcal', meals:[
+      ['Breakfast','Protein oats with banana & PB'],
+      ['Snack','Protein shake + handful nuts'],
+      ['Lunch','Chicken, rice & broccoli bowl'],
+      ['Pre-workout','Banana + rice cakes + PB'],
+      ['Dinner','Steak, sweet potato & veg']
+    ]},
+    { day:'Tuesday', focus:'Back & Biceps + swim', cal:'~2900 kcal', meals:[
+      ['Breakfast','Eggs, bacon & avocado toast'],
+      ['Snack','Greek yogurt + granola + honey'],
+      ['Lunch','Chicken Caesar wrap'],
+      ['Post-workout','Protein smoothie + oats'],
+      ['Dinner','Spaghetti bolognese']
+    ]},
+    { day:'Wednesday', focus:'Rest day — still eat big', cal:'~2800 kcal', meals:[
+      ['Breakfast','Full English breakfast'],
+      ['Snack','Peanut butter rice cakes'],
+      ['Lunch','Chicken pesto pasta salad'],
+      ['Snack','Cheese, crackers & deli meat'],
+      ['Dinner','Homemade burger & chips']
+    ]},
+    { day:'Thursday', focus:'Shoulders & Core day', cal:'~2850 kcal', meals:[
+      ['Breakfast','Cottage cheese pancakes'],
+      ['Snack','Protein bar + milk'],
+      ['Lunch','Beef chilli & rice bowl'],
+      ['Pre-workout','Peanut butter toast'],
+      ['Dinner','Chicken fajitas']
+    ]},
+    { day:'Friday', focus:'Legs + swim — eat the most', cal:'~3000 kcal', meals:[
+      ['Breakfast','Protein smoothie + bagel'],
+      ['Snack','Greek yogurt + granola'],
+      ['Lunch','Jacket potato (beans & cheese)'],
+      ['Pre-workout','Banana + rice cakes'],
+      ['Dinner','Chicken curry & naan']
+    ]}
+  ];
+
+  document.getElementById('daily-plans').innerHTML = plans.map(p => `
+    <div class="daily-card">
+      <div class="daily-card-head">
+        <div class="dc-day">${p.day}</div>
+        <div class="dc-focus">${p.focus}</div>
+        <div class="dc-cals">${p.cal}</div>
+      </div>
+      <div class="dc-meals">
+        ${p.meals.map(([lbl,name]) => `
+          <div class="dc-meal"><div class="dc-meal-label">${lbl}</div><div class="dc-meal-name">${name}</div></div>
+        `).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ========== SHOPPING LIST ==========
+function renderShopping() {
+  const list = DB.get('shopping') || [];
+  const itemsEl = document.getElementById('shopping-items');
+  const actionsEl = document.getElementById('shop-actions');
+  const countEl = document.getElementById('shop-count');
+
+  countEl.textContent = `${list.length} item${list.length!==1?'s':''}`;
+
+  if (list.length === 0) {
+    itemsEl.innerHTML = '<div class="shop-empty">🛒 Your shopping list is empty.<br>Tap ingredients inside any recipe to add them.</div>';
+    actionsEl.style.display = 'none';
+    document.getElementById('shop-summary').innerHTML = '';
+    document.getElementById('store-compare').style.display = 'none';
+    return;
+  }
+
+  actionsEl.style.display = 'flex';
+  const prefStore = getSettings().preferredStore;
+
+  itemsEl.innerHTML = list.map((it, i) => {
+    const prices = getPrice(it.name);
+    let priceDisplay = '—';
+    if (prices) {
+      const p = prefStore === 'average'
+        ? (prices.tesco + prices.asda + prices.aldi + prices.lidl) / 4
+        : prices[prefStore];
+      priceDisplay = '£' + p.toFixed(2);
+    }
+    return `<div class="shop-item ${it.checked?'checked':''}">
+      <div class="shop-check ${it.checked?'active':''}" onclick="toggleShop(${i})">${it.checked?'✓':''}</div>
+      <div>
+        <div class="shop-item-name">${it.name}</div>
+        ${it.qty > 1 ? `<div class="shop-item-qty">× ${it.qty}</div>` : ''}
+      </div>
+      <div class="shop-item-price">${priceDisplay}</div>
+      <div class="shop-remove" onclick="removeShopItem(${i})">✕</div>
+    </div>`;
+  }).join('');
+
+  // Store comparison
+  const storeTotals = { tesco: 0, asda: 0, aldi: 0, lidl: 0, average: 0 };
+  list.forEach(it => {
+    if (it.checked) return; // Only count unticked items for total
+    const prices = getPrice(it.name);
+    if (!prices) return;
+    const qty = it.qty || 1;
+    storeTotals.tesco += prices.tesco * qty;
+    storeTotals.asda += prices.asda * qty;
+    storeTotals.aldi += prices.aldi * qty;
+    storeTotals.lidl += prices.lidl * qty;
+    storeTotals.average += ((prices.tesco + prices.asda + prices.aldi + prices.lidl) / 4) * qty;
+  });
+
+  const stores = [
+    { key:'tesco', name:'Tesco', col:'#e41224' },
+    { key:'asda', name:'Asda', col:'#7db928' },
+    { key:'aldi', name:'Aldi', col:'#07a0d7' },
+    { key:'lidl', name:'Lidl', col:'#ffbb00' }
+  ];
+  const cheapestKey = stores.reduce((min, s) => storeTotals[s.key] < storeTotals[min.key] ? s : min, stores[0]).key;
+  const cheapestTotal = storeTotals[cheapestKey];
+
+  document.getElementById('shop-summary').innerHTML = stores.map(s => {
+    const total = storeTotals[s.key];
+    const diff = total - cheapestTotal;
+    const isBest = s.key === cheapestKey;
+    return `<div class="shop-card ${isBest?'best':''}" onclick="setPreferredStore('${s.key}')">
+      <div class="shop-store"><span>${s.name}</span>${isBest?'<span class="best-tag">CHEAPEST</span>':''}</div>
+      <div class="shop-total">£${total.toFixed(2)}</div>
+      <div class="shop-diff ${isBest?'savings':''}">${isBest ? 'Save up to £'+(storeTotals.tesco - cheapestTotal).toFixed(2) : '+£'+diff.toFixed(2)+' vs cheapest'}</div>
+    </div>`;
+  }).join('');
+
+  // Store bars
+  const maxTotal = Math.max(...stores.map(s => storeTotals[s.key]));
+  document.getElementById('store-compare').style.display = 'block';
+  document.getElementById('store-bars').innerHTML = stores.map(s => {
+    const pct = maxTotal > 0 ? (storeTotals[s.key] / maxTotal) * 100 : 0;
+    return `<div class="store-bar">
+      <div class="store-bar-label">${s.name}</div>
+      <div class="store-bar-track"><div class="store-bar-fill ${s.key}" style="width:${pct}%"></div></div>
+      <div class="store-bar-val">£${storeTotals[s.key].toFixed(2)}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleShop(i) {
+  const list = DB.get('shopping') || [];
+  if (!list[i]) return;
+  list[i].checked = !list[i].checked;
+  DB.set('shopping', list);
+  renderShopping();
+}
+
+function removeShopItem(i) {
+  const list = DB.get('shopping') || [];
+  list.splice(i, 1);
+  DB.set('shopping', list);
+  renderShopping();
+}
+
+function clearCheckedShop() {
+  const list = (DB.get('shopping') || []).filter(x => !x.checked);
+  DB.set('shopping', list);
+  showToast('Cleared ticked items', 'default');
+  renderShopping();
+}
+
+function clearAllShop() {
+  if (!confirm('Clear ALL items from your shopping list?')) return;
+  DB.set('shopping', []);
+  renderShopping();
+  showToast('Shopping list cleared', 'default');
+}
+
+function shareShop() {
+  const list = DB.get('shopping') || [];
+  const unchecked = list.filter(x => !x.checked);
+  if (unchecked.length === 0) {
+    showToast('Nothing to share — list is empty or all ticked', 'warning');
+    return;
+  }
+  const text = '🛒 My Bulkr shopping list:\n\n' + unchecked.map(x => `• ${x.name}`).join('\n');
+  if (navigator.share) {
+    navigator.share({ title:'Shopping List', text });
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 List copied to clipboard', 'success'));
+  }
+}
+
+function setPreferredStore(key) {
+  const s = getSettings();
+  s.preferredStore = key;
+  DB.set('settings', s);
+  const ss = document.getElementById('set-store');
+  if (ss) ss.value = key;
+  renderShopping();
+  renderDashboard();
+  showToast(`Preferred store: ${key.charAt(0).toUpperCase()+key.slice(1)}`, 'success');
+}
+</script>
+<script>
+// ========== PROGRESS ==========
+function renderProgress() {
+  document.getElementById('streak-count').textContent = calcStreak();
+
+  // Weights trend
+  const weights = DB.get('weights') || [];
+  renderMetricCards(weights);
+  renderWeightChart(weights);
+  renderPRs();
+  renderHeatmap();
+
+  // Pre-fill date
+  const dateEl = document.getElementById('weight-date');
+  if (dateEl && !dateEl.value) dateEl.value = todayKey();
+}
+
+function renderMetricCards(weights) {
+  const cards = document.getElementById('metric-cards');
+  const latest = weights[weights.length - 1];
+  const first = weights[0];
+  const weekAgo = weights.length >= 7 ? weights[weights.length - 7] : null;
+
+  const totalSessions = Object.keys(localStorage).filter(k => k.startsWith(DB.ns+'day_')).reduce((sum, k) => {
+    const d = JSON.parse(localStorage.getItem(k));
+    return sum + (d?.trained ? 1 : 0);
+  }, 0);
+
+  const prs = DB.get('prs') || {};
+  const prCount = Object.keys(prs).length;
+
+  const currentWeight = latest ? latest.weight : '—';
+  const startWeight = first ? first.weight : null;
+  const gain = (latest && first && latest !== first) ? (latest.weight - first.weight).toFixed(1) : '0';
+  const weekChange = (latest && weekAgo) ? (latest.weight - weekAgo.weight).toFixed(1) : '0';
+
+  cards.innerHTML = `
+    <div class="metric-card">
+      <div class="mc-label">Current</div>
+      <div class="mc-value">${currentWeight}${latest?' kg':''}</div>
+      <div class="mc-change ${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '↗' : '↘'} ${gain !== '0' ? Math.abs(gain)+' kg total' : 'No change yet'}</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">This week</div>
+      <div class="mc-value">${weekChange >= 0 ? '+' : ''}${weekChange}<span style="font-size:14px;color:var(--muted)"> kg</span></div>
+      <div class="mc-change ${weekChange > 0.1 ? 'up' : weekChange < -0.1 ? 'down' : ''}">${weekChange > 0.1 ? '✓ On track for bulk' : weekChange < -0.1 ? '⚠ Losing weight' : '• Maintaining'}</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Total sessions</div>
+      <div class="mc-value">${totalSessions}</div>
+      <div class="mc-change">gym visits logged</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Personal records</div>
+      <div class="mc-value">${prCount}</div>
+      <div class="mc-change">exercises with a PR</div>
+    </div>
+  `;
+}
+
+function renderWeightChart(weights) {
+  const wrap = document.getElementById('weight-chart');
+  if (weights.length < 2) {
+    wrap.innerHTML = '<div class="chart-empty">📈 Log at least 2 weights to see a trend chart. Weigh in once a week, same time.</div>';
+    return;
+  }
+
+  const W = 600, H = 220, pad = 30;
+  const values = weights.map(w => w.weight);
+  const min = Math.min(...values) - 1;
+  const max = Math.max(...values) + 1;
+
+  const points = weights.map((w, i) => {
+    const x = pad + (i / (weights.length - 1)) * (W - pad * 2);
+    const y = H - pad - ((w.weight - min) / (max - min)) * (H - pad * 2);
+    return { x, y, w };
+  });
+
+  const pathD = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+  const areaD = pathD + ` L${points[points.length-1].x.toFixed(1)},${H-pad} L${pad},${H-pad} Z`;
+
+  wrap.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#c8f545" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#c8f545" stop-opacity="0"/>
+    </linearGradient></defs>
+    <path d="${areaD}" fill="url(#wg)"/>
+    <path d="${pathD}" stroke="#c8f545" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    ${points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="#c8f545"/>`).join('')}
+    <text x="${pad-4}" y="${pad+4}" fill="#7a7a85" font-size="10" font-family="monospace" text-anchor="end">${max.toFixed(0)}</text>
+    <text x="${pad-4}" y="${H-pad+4}" fill="#7a7a85" font-size="10" font-family="monospace" text-anchor="end">${min.toFixed(0)}</text>
+  </svg>`;
+}
+
+function logWeight() {
+  const w = parseFloat(document.getElementById('weight-input').value);
+  const d = document.getElementById('weight-date').value || todayKey();
+  if (isNaN(w) || w < 30 || w > 300) { showToast('Enter a valid weight (30–300 kg)', 'warning'); return; }
+
+  const weights = DB.get('weights') || [];
+  const existingIdx = weights.findIndex(x => x.date === d);
+  if (existingIdx >= 0) weights[existingIdx] = { date: d, weight: w };
+  else weights.push({ date: d, weight: w });
+  weights.sort((a,b) => a.date.localeCompare(b.date));
+  DB.set('weights', weights);
+
+  document.getElementById('weight-input').value = '';
+  showToast(`✓ Logged ${w} kg for ${d}`, 'success');
+  renderProgress();
+}
+
+function renderPRs() {
+  const prs = DB.get('prs') || {};
+  const keys = Object.keys(prs);
+  const el = document.getElementById('pr-content');
+  if (keys.length === 0) {
+    el.innerHTML = '<div class="chart-empty">🏆 No PRs yet. Log a set in any exercise to start tracking your records.</div>';
+    return;
+  }
+  const rows = keys.map(k => {
+    const pr = prs[k];
+    const ex = exerciseData[k];
+    if (!ex) return '';
+    const est1rm = pr.weight * (36 / (37 - pr.reps));
+    return `<tr>
+      <td><strong>${ex.name}</strong></td>
+      <td class="pr-weight">${pr.weight}kg × ${pr.reps}</td>
+      <td class="pr-weight">~${Math.round(est1rm)}kg</td>
+      <td style="color:var(--muted);font-family:'DM Mono',monospace;font-size:11px">${pr.date}</td>
+    </tr>`;
+  }).filter(Boolean).join('');
+  el.innerHTML = `<table class="pr-table">
+    <thead><tr><th>Exercise</th><th>Best set</th><th>Est. 1RM</th><th>Date</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderHeatmap() {
+  const el = document.getElementById('heatmap');
+  const cells = [];
+  const days = 91; // 13 weeks
+  const today = new Date();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    const log = DB.get('day_'+key);
+    let level = 0;
+    if (log?.trained) level = 3;
+    else if (log?.meals?.length > 0) level = 1;
+    cells.push({ date: key, level });
+  }
+  el.innerHTML = cells.map(c => `<div class="heatmap-cell level-${c.level}" title="${c.date}: ${c.level === 3 ? 'Trained' : c.level === 1 ? 'Logged meals' : 'Nothing'}"></div>`).join('');
+}
+
+// ========== CALCULATORS ==========
+function calcTDEE() {
+  const sex = document.getElementById('tdee-sex').value;
+  const age = parseInt(document.getElementById('tdee-age').value);
+  const weight = parseFloat(document.getElementById('tdee-weight').value);
+  const height = parseInt(document.getElementById('tdee-height').value);
+  const activity = parseFloat(document.getElementById('tdee-activity').value);
+  const goal = parseInt(document.getElementById('tdee-goal').value);
+
+  if (!age || !weight || !height) { showToast('Fill all fields', 'warning'); return; }
+
+  // Mifflin-St Jeor
+  const bmr = sex === 'male' ? (10*weight + 6.25*height - 5*age + 5) : (10*weight + 6.25*height - 5*age - 161);
+  const tdee = bmr * activity;
+  const target = tdee + goal;
+  const protein = Math.round(weight * 2.0);
+  const fat = Math.round(weight * 0.9);
+  const carbs = Math.round((target - (protein*4 + fat*9)) / 4);
+
+  document.getElementById('r-bmr').textContent = Math.round(bmr);
+  document.getElementById('r-tdee').textContent = Math.round(tdee);
+  document.getElementById('r-target').textContent = Math.round(target);
+  document.getElementById('r-prot').textContent = protein + 'g';
+  document.getElementById('r-carb').textContent = carbs + 'g';
+  document.getElementById('r-fat').textContent = fat + 'g';
+
+  document.getElementById('tdee-result').classList.add('visible');
+  document.getElementById('save-tdee').style.display = 'inline-flex';
+
+  // Store temp
+  window.lastTDEE = { target: Math.round(target), protein, carbs, fat };
+}
+
+function saveTDEEAsTargets() {
+  if (!window.lastTDEE) return;
+  const s = getSettings();
+  s.targetKcal = window.lastTDEE.target;
+  s.targetProtein = window.lastTDEE.protein;
+  s.targetCarbs = window.lastTDEE.carbs;
+  s.targetFats = window.lastTDEE.fat;
+  DB.set('settings', s);
+  refreshSettingsUI();
+  renderDashboard();
+  showToast('✓ Targets saved', 'success');
+}
+
+function calc1RM() {
+  const w = parseFloat(document.getElementById('rm-weight').value);
+  const r = parseInt(document.getElementById('rm-reps').value);
+  if (!w || !r || r < 1 || r > 12) { showToast('Enter valid weight and 1–12 reps', 'warning'); return; }
+  // Brzycki
+  const oneRM = w * (36 / (37 - r));
+  document.getElementById('r-1rm').textContent = oneRM.toFixed(1) + 'kg';
+  document.getElementById('r-95').textContent = (oneRM*0.95).toFixed(1) + 'kg';
+  document.getElementById('r-85').textContent = (oneRM*0.85).toFixed(1) + 'kg';
+  document.getElementById('r-75').textContent = (oneRM*0.75).toFixed(1) + 'kg';
+  document.getElementById('rm-result').classList.add('visible');
+}
+
+function calcPlates() {
+  const w = parseFloat(document.getElementById('plate-weight').value);
+  if (!w) { showToast('Enter a weight', 'warning'); return; }
+  const bar = 20;
+  let remaining = (w - bar) / 2;
+  if (remaining < 0) {
+    document.getElementById('plate-result').innerHTML = `<p style="color:var(--warning)">Weight is less than the empty 20kg bar. Use the Smith machine or dumbbells for lighter loads.</p>`;
+    document.getElementById('plate-result').classList.add('visible');
+    return;
+  }
+  const plates = [25, 20, 15, 10, 5, 2.5, 1.25];
+  const loaded = [];
+  plates.forEach(p => {
+    while (remaining >= p - 0.01) {
+      loaded.push(p);
+      remaining = Math.round((remaining - p) * 100) / 100;
+    }
+  });
+  const grouped = {};
+  loaded.forEach(p => grouped[p] = (grouped[p] || 0) + 1);
+  const display = Object.entries(grouped).map(([p,c]) => `<span style="background:var(--surface3);padding:6px 12px;border-radius:100px;font-family:'DM Mono',monospace;margin:3px;display:inline-block">${c} × ${p}kg</span>`).join('');
+  document.getElementById('plate-result').innerHTML = `
+    <div style="text-align:center;margin-bottom:10px"><span class="cri-label">Per side (20kg bar)</span></div>
+    <div style="text-align:center">${display}</div>
+    ${remaining > 0 ? `<p style="color:var(--warning);text-align:center;margin-top:10px;font-size:12px">Can't exactly match ${w}kg with standard plates · Closest: ${(w - remaining*2).toFixed(1)}kg</p>` : ''}`;
+  document.getElementById('plate-result').classList.add('visible');
+}
+
+// ========== JOURNAL ==========
+function addJournal() {
+  const text = document.getElementById('journal-input').value.trim();
+  const mood = document.getElementById('journal-mood').value;
+  if (!text) return;
+  const entries = DB.get('journal') || [];
+  entries.unshift({ text, mood, date: new Date().toISOString() });
+  DB.set('journal', entries);
+  document.getElementById('journal-input').value = '';
+  renderJournal();
+  showToast('✓ Journal entry saved', 'success');
+}
+
+function renderJournal() {
+  const entries = (DB.get('journal') || []).slice(0, 10);
+  const el = document.getElementById('journal-list');
+  if (!el) return;
+  if (entries.length === 0) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:12px;text-align:center;padding:20px">No entries yet. Log your first reflection.</p>';
+    return;
+  }
+  el.innerHTML = entries.map(e => {
+    const d = new Date(e.date);
+    const dateStr = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) + ' · ' + d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+    return `<div class="journal-entry">
+      <div class="journal-date">${dateStr} <span class="journal-mood">${e.mood}</span></div>
+      <div class="journal-text">${escapeHtml(e.text)}</div>
+    </div>`;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+// ========== RECOVERY LOG ==========
+function logRecovery() {
+  const sauna = parseInt(document.getElementById('rec-sauna').value) || 0;
+  const steam = parseInt(document.getElementById('rec-steam').value) || 0;
+  const jac = parseInt(document.getElementById('rec-jac').value) || 0;
+  const feel = parseInt(document.getElementById('rec-feel').value) || 3;
+  if (sauna + steam + jac === 0) { showToast('Enter some minutes for at least one', 'warning'); return; }
+  const logs = DB.get('recovery') || [];
+  logs.unshift({ date: todayKey(), sauna, steam, jac, feel, at: Date.now() });
+  DB.set('recovery', logs);
+  ['rec-sauna','rec-steam','rec-jac','rec-feel'].forEach(id => document.getElementById(id).value='');
+  showToast(`✓ Recovery logged · ${sauna+steam+jac} mins total`, 'success');
+}
+
+// ========== SETTINGS ==========
+function saveSettings() {
+  const s = {
+    targetKcal: parseInt(document.getElementById('set-kcal').value) || 2800,
+    targetProtein: parseInt(document.getElementById('set-protein').value) || 160,
+    targetCarbs: parseInt(document.getElementById('set-carbs').value) || 350,
+    targetFats: parseInt(document.getElementById('set-fats').value) || 90,
+    targetWater: parseInt(document.getElementById('set-water').value) || 3000,
+    preferredStore: document.getElementById('set-store').value
+  };
+  DB.set('settings', s);
+  refreshSettingsUI();
+  renderDashboard();
+  renderShopping();
+  showToast('✓ Settings saved', 'success');
+}
+
+function refreshSettingsUI() {
+  const s = getSettings();
+  document.getElementById('set-kcal').value = s.targetKcal;
+  document.getElementById('set-protein').value = s.targetProtein;
+  document.getElementById('set-carbs').value = s.targetCarbs;
+  document.getElementById('set-fats').value = s.targetFats;
+  document.getElementById('set-water').value = s.targetWater;
+  document.getElementById('set-store').value = s.preferredStore;
+
+  document.getElementById('target-kcal').textContent = s.targetKcal;
+  document.getElementById('target-p').innerHTML = s.targetProtein + '<span class="cc-unit">g</span>';
+  document.getElementById('target-c').innerHTML = s.targetCarbs + '<span class="cc-unit">g</span>';
+  document.getElementById('target-f').innerHTML = s.targetFats + '<span class="cc-unit">g</span>';
+}
+
+// ========== DATA EXPORT / IMPORT ==========
+function exportData() {
+  const data = {};
+  DB.allKeys().forEach(k => {
+    data[k.replace(DB.ns,'')] = JSON.parse(localStorage.getItem(k));
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bulkr-backup-${todayKey()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('✓ Backup downloaded', 'success');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!confirm('This will OVERWRITE all current data. Continue?')) return;
+      Object.entries(data).forEach(([k,v]) => DB.set(k, v));
+      showToast('✓ Data imported successfully', 'success');
+      setTimeout(() => location.reload(), 1200);
+    } catch (err) {
+      showToast('❌ Invalid backup file', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetEverything() {
+  if (!confirm('⚠️ This will delete ALL your data: workouts, meals, weights, PRs, journal, shopping list, settings. This cannot be undone. Continue?')) return;
+  if (!confirm('Really? Final confirmation — all data will be lost.')) return;
+  DB.allKeys().forEach(k => localStorage.removeItem(k));
+  showToast('All data reset', 'default');
+  setTimeout(() => location.reload(), 1200);
+}
+
+function updateStorageInfo() {
+  if (navigator.storage?.estimate) {
+    navigator.storage.estimate().then(({ usage, quota }) => {
+      const used = (usage / 1024 / 1024).toFixed(2);
+      const max = (quota / 1024 / 1024).toFixed(0);
+      const items = DB.allKeys().length;
+      document.getElementById('storage-info').textContent = `${items} keys stored · ${used}MB used of ${max}MB available`;
+    });
+  }
+}
+
+// ========== INIT ==========
+function init() {
+  refreshSettingsUI();
+  renderDashboard();
+  renderWeekStrip();
+  renderDays();
+  renderDailyPlans();
+  renderShopping();
+  renderJournal();
+  updateStorageInfo();
+  loadWeather();
+
+  // Set today's date in weight form
+  const wd = document.getElementById('weight-date');
+  if (wd) wd.value = todayKey();
+
+  // Last opened
+  const last = DB.get('lastOpened');
+  if (last) {
+    const diff = Date.now() - last;
+    const days = Math.floor(diff / 86400000);
+    document.getElementById('last-opened').textContent = days === 0 ? 'Today' : days === 1 ? 'Yesterday' : days + ' days ago';
+  }
+  DB.set('lastOpened', Date.now());
+
+  // Motivational quote of the day (seeded by date so consistent across refreshes)
+  const dateSeed = new Date().toISOString().split('T')[0].split('-').reduce((a,b) => a + parseInt(b), 0);
+  const quote = quotes[dateSeed % quotes.length];
+  const heroSub = document.querySelector('.hero-sub');
+  if (heroSub && !document.getElementById('daily-quote')) {
+    const q = document.createElement('p');
+    q.id = 'daily-quote';
+    q.style.cssText = 'margin-top:12px;font-style:italic;color:var(--accent);font-size:13px';
+    q.innerHTML = `💬 "${quote.t}" <span style="color:var(--muted);font-style:normal">— ${quote.a}</span>`;
+    heroSub.insertAdjacentElement('afterend', q);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
